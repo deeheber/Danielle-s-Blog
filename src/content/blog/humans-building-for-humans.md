@@ -12,7 +12,7 @@ I just got back from my sixth AWS re:Invent. It felt like a week in a parallel u
 
 ![A giant re:Invent keynote screen shows ‘US West (Oregon)’ over a snowy mountain range.](/assets/reinvent-keynote-us-west-oregon.jpg)
 
-This year I wanted to know what it takes to ship an AI agent to production. [AWS previewed ways](https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/) to give an agent its own identity with IAM, set a per-user budget for model calls with Amazon Bedrock Gateway, and check tool calls against rules with AWS Greenlight. If we put an agent in our deployment pipeline, we'd still have to decide what it could do on its own and which steps, if any, need a human sign-off.
+This year I wanted to know what it takes to ship an AI agent to production. <a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/" target="_blank" rel="noopener noreferrer">AWS previewed ways</a> to give an agent its own identity with IAM, set a per-user budget for model calls with Amazon Bedrock Gateway, and check tool calls against rules with AWS Greenlight. If we put an agent in our deployment pipeline, we'd still have to decide what it could do on its own and which steps, if any, need a human sign-off.
 
 Before asking an AI tool to automate a deployment approval, I'd sit with the person who clicks the button. What do they check? Maybe they're catching a problem we could write a test for. Maybe the approval is left over from a problem we fixed months ago. In that case, we could remove the step altogether.
 
@@ -28,7 +28,7 @@ Just before re:Invent kicked off, my team built Firestarter for the Road to re:I
 
 In our demo, a couple had agreed to watch episode 3 together. When they sat down to watch, Firestarter popped up on the TV to let them know one of them had already seen it.
 
-My job was getting that pop-up onto a Fire TV Stick. A helper suggested Vega OS, but halfway through we realized the older sticks we had needed an Android APK. We didn’t win, but we had a great time together.
+My job was getting that pop-up onto a Fire TV Stick. A helper suggested I build for Vega OS. Halfway through, it turned out our older Fire TV Sticks ran Fire OS, so I switched to building an Android APK. We didn’t win, but we had a great time together.
 
 ![Five members of the Firestarter team pose on the Road to re:Invent stage with a purple foam finger.](/assets/firestarter-hackathon-team.jpg)
 
