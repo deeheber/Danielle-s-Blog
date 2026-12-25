@@ -1,17 +1,16 @@
-name: E2E Tests
+name: E2E Local
 
 on:
   pull_request:
     branches:
       - main
-  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-e2e
   cancel-in-progress: true
 
 jobs:
-  e2e:
+  e2e-local:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -46,3 +45,11 @@ jobs:
 
       - name: Build and run smoke tests
         run: npm run test:e2e
+
+      - name: Upload failure results
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7

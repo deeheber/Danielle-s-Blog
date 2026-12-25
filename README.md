@@ -39,7 +39,9 @@ npm run test:e2e
 
 The E2E command builds the site and starts a preview server. Stop any existing server on port 4321 first; local tests otherwise reuse it. Use `npm run test:e2e:ui` for the interactive runner.
 
-PR validation runs formatting, lint, and build checks. Run the separate **E2E Tests** workflow manually in GitHub Actions, selecting the branch to test.
+Pull requests run formatting, lint, build, and local E2E checks. To test a branch's Cloudflare Pages preview, wait for its deploy, then run the **E2E Cloudflare Preview** workflow on that branch in GitHub Actions.
+
+The preview workflow gets through Cloudflare Access with a service token that expires after one year. To renew it, create a new token in Cloudflare Zero Trust, update the Access policy and the `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET` repository secrets, then delete the old one.
 
 ## Deployment and dependencies
 

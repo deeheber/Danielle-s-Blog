@@ -1,0 +1,77 @@
+name: E2E Cloudflare Preview
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e-cloudflare-preview:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: read
+
+    steps:
+      # The check's external_id is the deploy ID, which starts with the preview subdomain
+      - name: Find Cloudflare Pages deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          subdomain=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs" \
+            --method GET \
+            --raw-field check_name="Cloudflare Pages" \
+            --jq '.check_runs[0] | select(.conclusion == "success") | .external_id | split("-")[0]')
+
+          if [ -z "$subdomain" ]; then
+            echo "::error::No successful Cloudflare Pages deploy for $GITHUB_SHA. Wait for it to finish, then rerun."
+            exit 1
+          fi
+
+          preview_url="https://$subdomain.danielle-s-blog.pages.dev"
+          echo "Testing $preview_url"
+          echo "PLAYWRIGHT_BASE_URL=$preview_url" >> "$GITHUB_ENV"
+
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Playwright browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium --with-deps
+
+      - name: Install Playwright OS dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
+      - name: Run smoke tests
+        env:
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: npm run test:e2e:preview
+
+      # Only screenshots: traces and reports can contain the Access token
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-screenshots
+          path: test-results/**/*.png
+          retention-days: 7
