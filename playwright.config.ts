@@ -1,7 +1,29 @@
 import { defineConfig, devices } from "@playwright/test"
 
-const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:4321"
 const isCI = !!process.env.CI
+
+const {
+  PLAYWRIGHT_BASE_URL: previewURL,
+  CF_ACCESS_CLIENT_ID: accessClientId,
+  CF_ACCESS_CLIENT_SECRET: accessClientSecret,
+} = process.env
+const baseURL = previewURL ?? "http://localhost:4321"
+
+// Playwright sends extra headers to every origin, so block all other hosts to
+// keep the Access token from reaching third parties.
+const cloudflareAccess = previewURL &&
+  accessClientId &&
+  accessClientSecret && {
+    extraHTTPHeaders: {
+      "CF-Access-Client-Id": accessClientId,
+      "CF-Access-Client-Secret": accessClientSecret,
+    },
+    launchOptions: {
+      args: [
+        `--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE ${new URL(previewURL).hostname}`,
+      ],
+    },
+  }
 
 export default defineConfig({
   testDir: "./e2e",
@@ -12,6 +34,7 @@ export default defineConfig({
   use: {
     baseURL,
     trace: "on-first-retry",
+    ...cloudflareAccess,
   },
   projects: [
     {
@@ -21,8 +44,7 @@ export default defineConfig({
   ],
 
   // Starts a local preview server unless PLAYWRIGHT_BASE_URL is set.
-  // TODO: add a workflow to run these against Cloudflare branch deploys
-  ...(!process.env.PLAYWRIGHT_BASE_URL && {
+  ...(!previewURL && {
     webServer: {
       // Keep Astro in the foreground so Playwright owns the server lifecycle.
       command: "npm run preview -- --ignore-lock",

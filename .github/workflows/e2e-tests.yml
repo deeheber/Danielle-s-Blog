@@ -4,6 +4,7 @@ on:
   pull_request:
     branches:
       - main
+  # Manual runs test the selected branch's Cloudflare Pages deploy
   workflow_dispatch:
 
 concurrency:
@@ -12,11 +13,43 @@ concurrency:
 
 jobs:
   e2e:
+    name: ${{ github.event_name == 'workflow_dispatch' && 'e2e-preview' || 'e2e' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      checks: read
 
     steps:
+      - name: Find Cloudflare Pages deploy
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          deploy_id=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?check_name=Cloudflare%20Pages" \
+            --jq '[.check_runs[] | select(.app.slug == "cloudflare-workers-and-pages")] | max_by(.started_at) | select(.conclusion == "success") | .external_id')
+          if [[ ! "$deploy_id" =~ ^[0-9a-f]{8}- ]]; then
+            echo "::error::No successful Cloudflare Pages deploy for $GITHUB_SHA. Wait for it to finish, then rerun."
+            exit 1
+          fi
+          url="https://${deploy_id:0:8}.danielle-s-blog.pages.dev"
+          echo "Testing $url"
+          echo "PLAYWRIGHT_BASE_URL=$url" >> "$GITHUB_ENV"
+
+      - name: Check Cloudflare Access token
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: |
+          status=$(curl -sS -o /dev/null -w '%{http_code}' \
+            -H "CF-Access-Client-Id: $CF_ACCESS_CLIENT_ID" \
+            -H "CF-Access-Client-Secret: $CF_ACCESS_CLIENT_SECRET" \
+            "$PLAYWRIGHT_BASE_URL")
+          if [[ "$status" != 200 ]]; then
+            echo "::error::Preview returned $status. The Access service token is missing, rejected or expired."
+            exit 1
+          fi
+
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -45,4 +78,13 @@ jobs:
         run: npx playwright install-deps chromium
 
       - name: Build and run smoke tests
+        if: github.event_name != 'workflow_dispatch'
         run: npm run test:e2e
+
+      # Don't upload traces: they contain the Access token
+      - name: Run smoke tests against preview
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: npx playwright test
