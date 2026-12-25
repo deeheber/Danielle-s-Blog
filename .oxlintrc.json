@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "eslint",
+    "typescript",
+    "unicorn",
+    "oxc",
+    "react",
+    "jsx-a11y",
+    "import"
+  ],
+  "categories": { "correctness": "error" },
+  "env": { "browser": true, "node": true },
+  "rules": {
+    "eslint/no-unused-vars": [
+      "warn",
+      { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }
+    ],
+    "import/no-duplicates": "error",
+    "react/rules-of-hooks": "error",
+    "typescript/no-explicit-any": "error"
+  },
+  "ignorePatterns": ["public"],
+  "overrides": [
+    {
+      "files": ["src/env.d.ts"],
+      "rules": { "typescript/triple-slash-reference": "off" }
+    }
+  ]
+}

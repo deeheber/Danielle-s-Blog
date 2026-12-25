@@ -14,6 +14,7 @@ const PostOgTemplate = (post: CollectionEntry<"blog">) => {
         height: "100%",
         display: "flex",
         padding: "48px",
+        boxSizing: "border-box",
       }}
     >
       <div
@@ -26,6 +27,7 @@ const PostOgTemplate = (post: CollectionEntry<"blog">) => {
           width: "100%",
           height: "100%",
           padding: "64px 72px 48px",
+          boxSizing: "border-box",
         }}
       >
         <p

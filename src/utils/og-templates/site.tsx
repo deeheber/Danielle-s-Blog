@@ -18,6 +18,7 @@ const SiteOgTemplate = () => {
         height: "100%",
         display: "flex",
         padding: "48px",
+        boxSizing: "border-box",
       }}
     >
       <div
@@ -30,6 +31,7 @@ const SiteOgTemplate = () => {
           width: "100%",
           height: "100%",
           padding: "64px 72px 48px",
+          boxSizing: "border-box",
         }}
       >
         <div
