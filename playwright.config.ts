@@ -9,8 +9,7 @@ const {
 } = process.env
 const baseURL = previewURL ?? "http://localhost:4321"
 
-// Playwright sends extra headers to every origin, so block all other hosts to
-// keep the Access token from reaching third parties.
+// Extra headers go to every host, so block the others to avoid leaking the token
 const cloudflareAccess = previewURL &&
   accessClientId &&
   accessClientSecret && {
@@ -34,6 +33,7 @@ export default defineConfig({
   use: {
     baseURL,
     trace: "on-first-retry",
+    screenshot: "only-on-failure",
     ...cloudflareAccess,
   },
   projects: [
@@ -43,7 +43,6 @@ export default defineConfig({
     },
   ],
 
-  // Starts a local preview server unless PLAYWRIGHT_BASE_URL is set.
   ...(!previewURL && {
     webServer: {
       // Keep Astro in the foreground so Playwright owns the server lifecycle.

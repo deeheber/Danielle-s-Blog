@@ -15,8 +15,7 @@ jobs:
       checks: read
 
     steps:
-      # Cloudflare reports each deploy as a check on the commit. The check's
-      # external_id is the deploy ID, and its first part is the preview subdomain.
+      # The check's external_id is the deploy ID, which starts with the preview subdomain
       - name: Find Cloudflare Pages deploy
         env:
           GH_TOKEN: ${{ github.token }}
@@ -34,24 +33,6 @@ jobs:
           preview_url="https://$subdomain.danielle-s-blog.pages.dev"
           echo "Testing $preview_url"
           echo "PLAYWRIGHT_BASE_URL=$preview_url" >> "$GITHUB_ENV"
-
-      # Without a valid token, Cloudflare returns a login redirect or a 401/403
-      - name: Check Cloudflare Access token
-        env:
-          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
-          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
-        run: |
-          status=$(curl "$PLAYWRIGHT_BASE_URL" \
-            --header "CF-Access-Client-Id: $CF_ACCESS_CLIENT_ID" \
-            --header "CF-Access-Client-Secret: $CF_ACCESS_CLIENT_SECRET" \
-            --silent --show-error \
-            --output /dev/null \
-            --write-out "%{http_code}")
-
-          if [ "$status" != "200" ]; then
-            echo "::error::Preview returned $status. The Access service token is missing, rejected or expired."
-            exit 1
-          fi
 
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -80,9 +61,17 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
 
-      # Don't upload traces: they contain the Access token
       - name: Run smoke tests
         env:
           CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
-        run: npx playwright test
+        run: npm run test:e2e:preview
+
+      # Only screenshots: traces and reports can contain the Access token
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-screenshots
+          path: test-results/**/*.png
+          retention-days: 7
