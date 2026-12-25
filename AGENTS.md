@@ -12,7 +12,7 @@ E2E tests use Playwright (`npm run test:e2e`). Tests live in `e2e/`. Use `npm ru
 Installing dependencies on macOS can drop Linux-only optional packages from `package-lock.json`. If Linux `npm ci` fails with `Missing: ... from lock file`, regenerate the lockfile in Linux:
 
 ```bash
-docker run --rm -v "$PWD":/app -w /app node:24 npm install --package-lock-only
+docker run --rm -v "$PWD":/app -w /app node:26 npm install --package-lock-only
 ```
 
 CI uses `npm ci` and does not repair the lockfile.

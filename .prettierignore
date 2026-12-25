@@ -9,7 +9,7 @@
 !astro.config.ts
 !package.json
 !.prettierrc
-!eslint.config.mjs
+!.oxlintrc.json
 !README.md
 !/e2e
 !playwright.config.ts
