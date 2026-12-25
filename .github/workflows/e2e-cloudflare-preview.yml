@@ -1,51 +1,54 @@
-name: E2E Tests
+name: E2E Cloudflare Preview
 
 on:
-  pull_request:
-    branches:
-      - main
-  # Manual runs test the selected branch's Cloudflare Pages deploy
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}-e2e
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  e2e:
-    name: ${{ github.event_name == 'workflow_dispatch' && 'e2e-preview' || 'e2e' }}
+  e2e-cloudflare-preview:
     runs-on: ubuntu-latest
     permissions:
       contents: read
       checks: read
 
     steps:
+      # Cloudflare reports each deploy as a check on the commit. The check's
+      # external_id is the deploy ID, and its first part is the preview subdomain.
       - name: Find Cloudflare Pages deploy
-        if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          deploy_id=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?check_name=Cloudflare%20Pages" \
-            --jq '[.check_runs[] | select(.app.slug == "cloudflare-workers-and-pages")] | max_by(.started_at) | select(.conclusion == "success") | .external_id')
-          if [[ ! "$deploy_id" =~ ^[0-9a-f]{8}- ]]; then
+          subdomain=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs" \
+            --method GET \
+            --raw-field check_name="Cloudflare Pages" \
+            --jq '.check_runs[0] | select(.conclusion == "success") | .external_id | split("-")[0]')
+
+          if [ -z "$subdomain" ]; then
             echo "::error::No successful Cloudflare Pages deploy for $GITHUB_SHA. Wait for it to finish, then rerun."
             exit 1
           fi
-          url="https://${deploy_id:0:8}.danielle-s-blog.pages.dev"
-          echo "Testing $url"
-          echo "PLAYWRIGHT_BASE_URL=$url" >> "$GITHUB_ENV"
 
+          preview_url="https://$subdomain.danielle-s-blog.pages.dev"
+          echo "Testing $preview_url"
+          echo "PLAYWRIGHT_BASE_URL=$preview_url" >> "$GITHUB_ENV"
+
+      # Without a valid token, Cloudflare returns a login redirect or a 401/403
       - name: Check Cloudflare Access token
-        if: github.event_name == 'workflow_dispatch'
         env:
           CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: |
-          status=$(curl -sS -o /dev/null -w '%{http_code}' \
-            -H "CF-Access-Client-Id: $CF_ACCESS_CLIENT_ID" \
-            -H "CF-Access-Client-Secret: $CF_ACCESS_CLIENT_SECRET" \
-            "$PLAYWRIGHT_BASE_URL")
-          if [[ "$status" != 200 ]]; then
+          status=$(curl "$PLAYWRIGHT_BASE_URL" \
+            --header "CF-Access-Client-Id: $CF_ACCESS_CLIENT_ID" \
+            --header "CF-Access-Client-Secret: $CF_ACCESS_CLIENT_SECRET" \
+            --silent --show-error \
+            --output /dev/null \
+            --write-out "%{http_code}")
+
+          if [ "$status" != "200" ]; then
             echo "::error::Preview returned $status. The Access service token is missing, rejected or expired."
             exit 1
           fi
@@ -77,13 +80,8 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
 
-      - name: Build and run smoke tests
-        if: github.event_name != 'workflow_dispatch'
-        run: npm run test:e2e
-
       # Don't upload traces: they contain the Access token
-      - name: Run smoke tests against preview
-        if: github.event_name == 'workflow_dispatch'
+      - name: Run smoke tests
         env:
           CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
