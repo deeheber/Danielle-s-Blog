@@ -17,6 +17,11 @@ docker run --rm -v "$PWD":/app -w /app node:26 npm install --package-lock-only
 
 CI uses `npm ci` and does not repair the lockfile.
 
+## Links
+- External links in blog posts must open in a new tab.
+- Use HTML anchors with `target="_blank"` and `rel="noopener noreferrer"` for external links.
+- Use standard Markdown links for internal links, which open in the same tab.
+
 ## Images
 - Store in `public/assets/` with kebab-case names
 - Compress to under 200KB; max width 1200px
