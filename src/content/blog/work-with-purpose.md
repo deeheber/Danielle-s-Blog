@@ -15,6 +15,8 @@ Watching the AI-generated video demo was pretty surreal. It looked like Koan, it
 
 I think it's pretty amazing that one person with an LLM and a few hours to spare can recreate so much of what it took a team of us to build.
 
+It also got me thinking about what a demo can't show: how we worked together while building it.
+
 ## What's Koan?
 
 Koan was an early-stage startup based in Portland, OR. We built an app for tracking OKRs (Objectives and Key Results) that, in my opinion, didn't suck.
