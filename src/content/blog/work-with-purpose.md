@@ -23,6 +23,10 @@ Koan was an early-stage startup based in Portland, OR. We built an app for track
 
 We used the app we were building to track our own goals. One of my favorite features was called Reflections.
 
+![Koan’s Reflections tab showing a weekly update alongside teammates’ reflections and related Jira issues.](/assets/koan-reflections.png)
+
+_Screenshot from [Koan’s June 2020 product update on Headway](https://headwayapp.co/koan-updates/major-updates-to-team-homepage-and-reflections-navigation-156925)._
+
 Every Friday we'd each write a reflection in Koan about how things were going. We could ask questions and let our teammates know where we needed help. There was an optional Zoom call if you wanted to socialize while you wrote your reflection.
 
 Then we'd go read and comment on our teammates' reflections.
