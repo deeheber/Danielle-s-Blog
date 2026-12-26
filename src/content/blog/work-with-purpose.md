@@ -25,7 +25,7 @@ We used the app we were building to track our own goals. One of my favorite feat
 
 ![Koan’s Reflections tab showing a weekly update alongside teammates’ reflections and related Jira issues.](/assets/koan-reflections.png)
 
-_Screenshot from [Koan’s June 2020 product update on Headway](https://headwayapp.co/koan-updates/major-updates-to-team-homepage-and-reflections-navigation-156925)._
+_Screenshot from <a href="https://headwayapp.co/koan-updates/major-updates-to-team-homepage-and-reflections-navigation-156925" target="_blank" rel="noopener noreferrer">Koan’s June 2020 product update on Headway</a>._
 
 Every Friday we'd each write a reflection in Koan about how things were going. We could ask questions and let our teammates know where we needed help. There was an optional Zoom call if you wanted to socialize while you wrote your reflection.
 
