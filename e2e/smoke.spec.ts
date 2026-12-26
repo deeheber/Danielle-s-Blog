@@ -199,14 +199,49 @@ test("copy button copies code and announces it to screen readers", async ({
   expect(copied).toBe(await block.locator("code").innerText())
 })
 
-test("RSS feed is valid XML", async ({ request }) => {
+test("RSS feed preserves external links in post content", async ({
+  request,
+  page,
+}) => {
   const response = await request.get("/rss.xml")
   expect(response.status()).toBe(200)
   expect(response.headers()["content-type"]).toContain("xml")
 
   const body = await response.text()
-  expect(body).toContain("<rss")
-  expect(body).toContain("<channel>")
+  const { linkCount, brokenPosts } = await page.evaluate((xml) => {
+    const feed = new DOMParser().parseFromString(xml, "application/xml")
+    const template = document.createElement("template")
+    const brokenPosts: string[] = []
+    let linkCount = 0
+
+    for (const item of feed.querySelectorAll("rss > channel > item")) {
+      const content = item.getElementsByTagName("content:encoded")[0]
+      template.innerHTML = content?.textContent ?? ""
+      const post = template.content
+      post.querySelectorAll("pre, code").forEach((example) => example.remove())
+
+      const links = post.querySelectorAll<HTMLAnchorElement>(
+        'a[href^="https://"][target="_blank"], a[href^="http://"][target="_blank"]',
+      )
+      linkCount += links.length
+      const missingRel = Array.from(links).some(
+        (link) =>
+          !link.relList.contains("noopener") ||
+          !link.relList.contains("noreferrer"),
+      )
+      const escapedAnchor = /<a\s+[^>]*href\s*=\s*["']https?:\/\//i.test(
+        post.textContent ?? "",
+      )
+      if (escapedAnchor || missingRel) {
+        brokenPosts.push(
+          item.querySelector("link")?.textContent ?? "Unknown post",
+        )
+      }
+    }
+    return { linkCount, brokenPosts }
+  }, body)
+  expect(brokenPosts).toEqual([])
+  expect(linkCount).toBeGreaterThan(0)
 })
 
 test("blog pagination shows different posts per page", async ({ page }) => {
