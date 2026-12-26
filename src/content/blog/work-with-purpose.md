@@ -4,7 +4,6 @@ author: Danielle Heberling
 pubDatetime: 2026-12-26T15:31:32Z
 description: A friend vibe coded his own version of an app I used to work on. Watching the demo got me thinking about the future of software development and what I learned at Koan.
 slug: work-with-purpose
-draft: true
 tags: ["ai", "career", "opinion"]
 ---
 
