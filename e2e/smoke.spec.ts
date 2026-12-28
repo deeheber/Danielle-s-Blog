@@ -70,6 +70,14 @@ test("about page", async ({ page }) => {
   await expect(page.locator("body")).toContainText("Danielle")
 })
 
+test("about page links to the AI page", async ({ page }) => {
+  await page.goto("/about/")
+  await page.locator('#about a[href="/ai/"]').click()
+
+  await expect(page).toHaveURL(/\/ai\/?$/)
+  await expect(page).toHaveTitle(/\bAI\b/)
+})
+
 test("dark/light mode toggle round-trip", async ({ page }) => {
   await page.goto("/")
 
