@@ -10,7 +10,7 @@ tags: ["aws", "devops"]
 
 ![Feet dangling from roof](/assets/jake-ingle-s-t1oJXKYI4-unsplash.jpg)
 
-At <a href="https://www.koan.co/?utm_campaign=edgerouter&amp;utm_medium=blog&amp;utm_source=medium" target="_blank" rel="noopener noreferrer">Koan</a>, our application’s frontend is a <a href="https://reactjs.org/" target="_blank" rel="noopener noreferrer">React</a> <a href="https://developer.mozilla.org/en-US/docs/Glossary/SPA" target="_blank" rel="noopener noreferrer">Single Page Application</a> running in two distinct environments (Staging and Production).
+At Koan, our application’s frontend is a <a href="https://reactjs.org/" target="_blank" rel="noopener noreferrer">React</a> <a href="https://developer.mozilla.org/en-US/docs/Glossary/SPA" target="_blank" rel="noopener noreferrer">Single Page Application</a> running in two distinct environments (Staging and Production).
 
 In addition to viewing the Staging and Production versions of our frontend, we also need to serve up a version of the frontend based off of a git commit in our Staging environment. Doing this gives Koan developers a “live preview” URL to review what the frontend looks like after committing changes but before they’re merged.
 

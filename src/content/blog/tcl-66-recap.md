@@ -68,8 +68,6 @@ JavaScript
 
 The source code for the app can be found on <a href="https://github.com/the-collab-lab/tcl-66-smart-shopping-list" target="_blank" rel="noopener noreferrer">our GitHub repo</a>.
 
-You can view this app live at <a href="https://tcl-66-smart-shopping-list.web.app/" target="_blank" rel="noopener noreferrer">https<span>:</span>//tcl-66-smart-shopping-list.web.app/</a>.
-
 ## Closing
 
 We had a great 10 weeks learning from each other and are looking forward to continuing to build fun projects.

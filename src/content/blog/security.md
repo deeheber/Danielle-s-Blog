@@ -15,7 +15,7 @@ tags: ["devops", "opinion"]
 
 Tale as old as time: the friction between building out new features and the foundations necessary to deliver those features. By foundations, I'm referring to things such as but not limited to: security, testing, Continuous Integration/Continuous Delivery, observability, and Infrastructure as Code.
 
-Recently I attended <a href="https://reinforce.awsevents.com/" target="_blank" rel="noopener noreferrer">AWS re:Inforce</a>, an AWS security focused conference. Speaking with fellow attendees it was very common for people to ask some variant of "how can I get people in my organization to care about security?"
+Recently I attended AWS re:Inforce, an AWS security focused conference. Speaking with fellow attendees it was very common for people to ask some variant of "how can I get people in my organization to care about security?"
 
 Disclaimer that I do not consider myself a security person™️, but I do champion security initiatives often. Security is everyone's responsibility. Sometimes in the real world people get excited about new features and forget about less visible things such as security.
 

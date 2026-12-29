@@ -46,7 +46,7 @@ Overall things went smoothly. I did run into a few tiny issues.
 
 EventBridge Scheduler is a new-ish feature and does not have an L2 construct. I was able to implement what I needed for this site using an L1 construct, but with an L1 construct you're writing Cloudformation without the benefits that an L2 construct provides. In this case, I had to define an <a href="https://github.com/deeheber/weather-site/blob/blog-post/lib/weather-site-stack.ts#L219-L237" target="_blank" rel="noopener noreferrer">IAM Role to allow the Scheduler to invoke the Step Function and an inline policy</a>. This is likely a feature that would be included in an L2 construct.
 
-More info on L1 vs L2 constructs <a href="https://docs.aws.amazon.com/cdk/v2/guide/constructs.html#constructs_l1_using" target="_blank" rel="noopener noreferrer">here</a>. I plan to keep an eye on this open <a href="https://github.com/aws/aws-cdk-rfcs/issues/474" target="_blank" rel="noopener noreferrer">RFC</a>.
+More info on L1 vs L2 constructs <a href="https://docs.aws.amazon.com/cdk/v2/guide/constructs.html#constructs-l1-using" target="_blank" rel="noopener noreferrer">here</a>. I plan to keep an eye on this open <a href="https://github.com/aws/aws-cdk-rfcs/issues/474" target="_blank" rel="noopener noreferrer">RFC</a>.
 
 ### Issue 2: HTML Generation
 

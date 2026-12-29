@@ -42,6 +42,6 @@ As of November 1, 2026, I haven't benchmarked it, tested production load, or com
 
 Web Functions charge for active CPU time, memory over the lifetime of an execution environment, requests, and data transfer. Waiting on a database or external API can use little CPU, but memory charges continue. Whether that costs less depends on the workload. The <a href="https://docs.aws.amazon.com/lambda/latest/dg/web-functions.html" target="_blank" rel="noopener noreferrer">AWS documentation</a> explains those billing components.
 
-I've left <a href="https://github.com/deeheber/lambda-web-functions#future-experiments" target="_blank" rel="noopener noreferrer">issues in the repo</a> for canary deployments, Multi-Region endpoints, VPC access, and CloudFront with origin access control.
+I've left <a href="https://github.com/deeheber/lambda-web-functions/issues?q=is%3Aissue+is%3Aclosed+Experiment" target="_blank" rel="noopener noreferrer">issues in the repo</a> for canary deployments, Multi-Region endpoints, VPC access, and CloudFront with origin access control.
 
 CloudFront with a custom domain is probably where I'd go next.

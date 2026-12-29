@@ -10,11 +10,11 @@ tags: ["aws", "ai", "community"]
 
 ![Mountains](/assets/color-mountains.jpg)
 
-> Photo by <a href="https://unsplash.com/@8moments?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener noreferrer">Simon Berger</a> on <a href="https://unsplash.com/s/photos/rainbow-mountain?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener noreferrer">Unsplash</a>
+> Photo by Simon Berger on <a href="https://unsplash.com/s/photos/rainbow-mountain?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener noreferrer">Unsplash</a>
 
 ## Background
 
-In June 2023, <a href="https://dev.to/lockhead" target="_blank" rel="noopener noreferrer">Johannes Koch</a>, <a href="https://dev.to/elthrasher" target="_blank" rel="noopener noreferrer">Matt Morgan</a>, <a href="https://dev.to/jumic" target="_blank" rel="noopener noreferrer">Julian Michel</a>, and myself participated in the AI themed hackathon for the AWS Community Builders. The hackathon challenge was to create a tool using the <a href="https://huggingface.co/docs/transformers/main/transformers_agents" target="_blank" rel="noopener noreferrer">Transformer Tools</a> framework.
+In June 2023, <a href="https://dev.to/lockhead" target="_blank" rel="noopener noreferrer">Johannes Koch</a>, <a href="https://dev.to/elthrasher" target="_blank" rel="noopener noreferrer">Matt Morgan</a>, <a href="https://dev.to/jumic" target="_blank" rel="noopener noreferrer">Julian Michel</a>, and myself participated in the AI themed hackathon for the AWS Community Builders. The hackathon challenge was to create a tool using the <a href="https://github.com/huggingface/transformers/blob/v4.30.2/docs/source/en/transformers_agents.mdx" target="_blank" rel="noopener noreferrer">Transformer Tools</a> framework.
 
 ## The Project
 

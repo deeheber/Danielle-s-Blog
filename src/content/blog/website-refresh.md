@@ -27,20 +27,20 @@ There is a lot of hype around <a href="https://www.gatsbyjs.org/" target="_blank
 
 ## Gatsby Features I Think Are Cool
 
-If you're new to React and/or just don't want to build everything completely from scratch there are many <a href="https://www.gatsbyjs.org/starters/?v=2" target="_blank" rel="noopener noreferrer">starter templates</a> to choose from. These are created by Gatsby employees and members of the community. I think you can also start from scratch though if you want, but am not overly sure.
+If you're new to React and/or just don't want to build everything completely from scratch there are many <a href="https://www.gatsbyjs.com/starters/" target="_blank" rel="noopener noreferrer">starter templates</a> to choose from. These are created by Gatsby employees and members of the community. I think you can also start from scratch though if you want, but am not overly sure.
 
-Gatsby also has great <a href="https://www.gatsbyjs.org/docs/" target="_blank" rel="noopener noreferrer">documentation </a> and an active <a href="https://github.com/gatsbyjs/gatsby/issues" target="_blank" rel="noopener noreferrer">GitHub repository</a> where you can file an issue to ask for help on something or file a bug.
+Gatsby also has great <a href="https://www.gatsbyjs.com/docs/" target="_blank" rel="noopener noreferrer">documentation </a> and an active <a href="https://github.com/gatsbyjs/gatsby/issues" target="_blank" rel="noopener noreferrer">GitHub repository</a> where you can file an issue to ask for help on something or file a bug.
 
-I am personally not a huge fan of React router, so I was delighted when I learned that <a href="https://reach.tech/router" target="_blank" rel="noopener noreferrer">Reach Router</a> comes with Gatsby. Major bonus is that it is highly accessible, since Reach Router was created with accessible navigation at its core.
+I am personally not a huge fan of React router, so I was delighted when I learned that <a href="https://github.com/reach/router" target="_blank" rel="noopener noreferrer">Reach Router</a> comes with Gatsby. Major bonus is that it is highly accessible, since Reach Router was created with accessible navigation at its core.
 
 Gatsby has a great plugin ecosystem. Some of these plugins are maintained by Gatsby while others are maintained by various open source developers. Here are a few that I like...though there are many more to explore:
 
-- <a href="https://www.gatsbyjs.org/packages/gatsby-plugin-react-helmet/" target="_blank" rel="noopener noreferrer">React Helmet </a>makes it a breeze to enhance the SEO of your website.
-- <a href="https://www.gatsbyjs.org/packages/gatsby-plugin-typography/" target="_blank" rel="noopener noreferrer">Typography </a>allows easy use of adding a prebuilt typography theme.
-- <a href="https://www.gatsbyjs.org/packages/gatsby-plugin-offline/" target="_blank" rel="noopener noreferrer">Offline </a>adds a service worker to your site to allow it to work offline and when there are bad network connections.
-- <a href="https://www.gatsbyjs.org/packages/gatsby-plugin-feed/" target="_blank" rel="noopener noreferrer">Feed </a>creates an RSS feed or feeds for your site.
+- <a href="https://www.gatsbyjs.com/plugins/gatsby-plugin-react-helmet/" target="_blank" rel="noopener noreferrer">React Helmet </a>makes it a breeze to enhance the SEO of your website.
+- <a href="https://www.gatsbyjs.com/plugins/gatsby-plugin-typography/" target="_blank" rel="noopener noreferrer">Typography </a>allows easy use of adding a prebuilt typography theme.
+- <a href="https://www.gatsbyjs.com/plugins/gatsby-plugin-offline/" target="_blank" rel="noopener noreferrer">Offline </a>adds a service worker to your site to allow it to work offline and when there are bad network connections.
+- <a href="https://www.gatsbyjs.com/plugins/gatsby-plugin-feed/" target="_blank" rel="noopener noreferrer">Feed </a>creates an RSS feed or feeds for your site.
 
-You can deploy a Gatsby site nearly anywhere you want. There are plugins to make deploying to an S3 bucket or on Netflify super easy. <a href="https://www.gatsbyjs.org/docs/deploying-and-hosting/" target="_blank" rel="noopener noreferrer">The docs</a> have a list of ideas for hosting if you aren't sure with instructions on how to deploy to those different platforms.
+You can deploy a Gatsby site nearly anywhere you want. There are plugins to make deploying to an S3 bucket or on Netflify super easy. <a href="https://www.gatsbyjs.com/docs/how-to/previews-deploys-hosting/" target="_blank" rel="noopener noreferrer">The docs</a> have a list of ideas for hosting if you aren't sure with instructions on how to deploy to those different platforms.
 
 ## Challenges I ran into
 

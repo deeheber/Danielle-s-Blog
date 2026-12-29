@@ -142,6 +142,6 @@ Ensure the send message was successful before deleting it. I decided to wrap the
 
 As you can see, it does require a bit of additional setup, but creating dead letter queues and a redrive function to re-run failed messages can be extremely helpful in your application’s life cycle. You can go to <a href="https://github.com/deeheber/redrive" target="_blank" rel="noopener noreferrer">https<span>:</span>//github.com/deeheber/redrive</a> to see an example of a simple stack that uses a DLQ and a redrive function in action.
 
-For a solid and succinct description of the benefits of a DLQ (alongside lots of other info about them), check out the AWS documentation <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html#sqs-dead-letter-queues-benefits" target="_blank" rel="noopener noreferrer">here</a>.
+For a solid and succinct description of the benefits of a DLQ (alongside lots of other info about them), check out the AWS documentation <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html" target="_blank" rel="noopener noreferrer">here</a>.
 
 > Note: This post was originally published on <a href="https://www.stackery.io/" target="_blank" rel="noopener noreferrer">https<span>://</span>w<span>ww</span>.stackery.io/</a>
