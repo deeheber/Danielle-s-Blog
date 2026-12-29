@@ -25,7 +25,7 @@ Originally I'd run a skill at the end of the day and spend a couple of minutes a
 
 So I modified the skill and set up a scheduled task in Claude Cowork to run it on weekday afternoons. It checks my Slack status to see if I'm out of the office. If I am, it leaves me alone.
 
-Otherwise it looks at my standup update, other Slack messages I sent that day, Jira tickets I touched, Confluence pages I edited and PRs I opened or reviewed. It takes a first pass at writing up my day and saves it as a draft.
+Otherwise it looks at my activity for the day, including my standup update, messages I've sent, tickets I've worked on and PRs I've opened or reviewed. It takes a first pass at writing up my day and saves it as a draft.
 
 I did have to tell it to take my standup update with a grain of salt. What I say I'm going to work on in the morning and what I actually get around to doing can be two very different things.
 
@@ -35,7 +35,7 @@ If you're thinking about doing something similar, check with your employer first
 
 ## Using it to advocate for yourself
 
-I also set up a skill that knows what questions my employer asks on our annual review. Given a year's worth of examples, I can ask Claude Code or Codex which ones make the strongest case for each question and why.
+I also customized the review builder skill to match the format of my annual performance review. Given a year's worth of examples, I can ask Claude Code or Codex which ones make the strongest case for each question and why.
 
 I'd also ask it to point me back to the original entries. I want to double-check what it's giving me and include links to the work where I can.
 
@@ -51,7 +51,7 @@ I open sourced my first pass at this as <a href="https://github.com/deeheber/bra
 
 I wrote this with software engineers in mind, but you don't have to be one to use it. Both skills are Markdown files, so you can edit the questions to fit your role.
 
-I added the automations I mentioned above to my private repo. There's a bunch of work stuff in there that I can't share, but if you're interested in seeing how I set it up, let me know! I'd be happy to strip out the private info and share an example.
+I've added quite a few automations to my own version since then. If there's interest, I'd be happy to put together a generic example of how I set those up.
 
 **Please keep your data private.** Check your employer's policies around where you can store work information and what you're allowed to share with AI tools. That includes your journal entries, feedback and past reviews.
 
