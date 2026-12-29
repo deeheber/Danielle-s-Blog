@@ -6,7 +6,7 @@ description: "What I'm excited about with AI, and how I use it responsibly."
 
 I use AI a lot, and I like that it helps me move faster and do better work.
 
-The best part for me is automating the boring and tedious stuff. That leaves more time to focus on solving problems and improving the customer experience. That goes for teammates too. I built [an agent that investigates failed deploys](/blog/headless-claude-on-aws/), so developers can get a starting point without waiting on me.
+The best part for me is automating the boring and tedious stuff. That leaves more time to focus on solving problems and improving the customer experience.
 
 Guardrails matter to me. I'm thoughtful about what an AI can access and which actions need my approval first. I review before I share. If I'm asking for your attention, I want to <a href="https://tombedor.dev/human-attention-and-human-effort/" target="_blank" rel="noopener noreferrer">put in some effort first</a>.
 
