@@ -1,5 +1,5 @@
 ---
-layout: ../layouts/AboutLayout.astro
+layout: ../layouts/MarkdownLayout.astro
 title: "How I use AI"
 description: "What I'm excited about with AI, and how I use it responsibly."
 ---

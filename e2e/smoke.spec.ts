@@ -66,16 +66,20 @@ test("about page", async ({ page }) => {
   await page.goto("/about/")
   await expect(page).toHaveTitle(/About/)
 
-  await expect(page.locator("#about h1")).toHaveText("About")
+  await expect(page.locator("main h1")).toHaveText("About")
   await expect(page.locator("body")).toContainText("Danielle")
 })
 
 test("about page links to the AI page", async ({ page }) => {
   await page.goto("/about/")
-  await page.locator('#about a[href="/ai/"]').click()
+  const activeLink = page.locator("nav a.active")
+  await expect(activeLink).toHaveAttribute("href", "/about/")
+  await page.locator('main a[href="/ai/"]').click()
 
   await expect(page).toHaveURL(/\/ai\/?$/)
   await expect(page).toHaveTitle(/\bAI\b/)
+  await expect(page.locator('nav a[href="/about/"]')).toBeVisible()
+  await expect(activeLink).toHaveCount(0)
 })
 
 test("dark/light mode toggle round-trip", async ({ page }) => {

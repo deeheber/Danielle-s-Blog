@@ -1,5 +1,6 @@
 ---
-layout: ../layouts/AboutLayout.astro
+layout: ../layouts/MarkdownLayout.astro
+activeNav: about
 title: "About"
 description: "How I work as an engineer and a manager, and how I got here."
 ---
@@ -16,9 +17,9 @@ As a manager, I cared about helping engineers grow and using everyone's strength
 
 Before software engineering, I was a musician and an elementary teacher, and I worked in tech support. Those jobs gave me a lot of practice explaining things and helping people get unstuck.
 
-I'm an <a href="https://builder.aws.com/community/heroes/DanielleHeberling" target="_blank" rel="noopener noreferrer">AWS Serverless Hero</a> and co-organize the <a href="https://www.believeinserverless.com/" target="_blank" rel="noopener noreferrer">Believe in Serverless Discord community</a>. I share what I'm learning, including the mistakes, in the hope that it makes things easier for someone else.
+AI has changed how I build software, so I wrote up [how I use it](/ai/).
 
-AI has changed how I build software, so I also wrote up [how I use it](/ai/).
+I'm an <a href="https://builder.aws.com/community/heroes/DanielleHeberling" target="_blank" rel="noopener noreferrer">AWS Serverless Hero</a> and co-organize the <a href="https://www.believeinserverless.com/" target="_blank" rel="noopener noreferrer">Believe in Serverless Discord community</a>. I share what I'm learning, including the mistakes, in the hope that it makes things easier for someone else.
 
 ![waterfall](/assets/waterfall-greyscale.jpg)
 
