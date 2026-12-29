@@ -71,6 +71,8 @@ Pull requests to `main` run format, lint, build and local E2E checks.
 gh workflow run e2e-cloudflare-preview.yml --ref <branch>
 ```
 
+The result shows up in the pull request's checks.
+
 ### Renew the Access token
 
 The preview workflow uses a Cloudflare Access service token that expires after one year.
