@@ -1,5 +1,6 @@
 ---
-layout: ../layouts/AboutLayout.astro
+layout: ../layouts/MarkdownLayout.astro
+activeNav: about
 title: "About"
 description: "How I work as an engineer and a manager, and how I got here."
 ---
@@ -15,6 +16,8 @@ Previously, at Ensomata, I managed five backend and cloud infrastructure enginee
 As a manager, I cared about helping engineers grow and using everyone's strengths to make the team and product better. I wanted people to feel comfortable asking questions in public, sharing what they knew, and hopping into a Slack huddle to work through a problem together. We didn't need a hero to save the day. We lifted each other up, so no one was ever on their own. I enjoyed managing the team, and I'd do it again.
 
 Before software engineering, I was a musician and an elementary teacher, and I worked in tech support. Those jobs gave me a lot of practice explaining things and helping people get unstuck.
+
+AI has changed how I build software, so I wrote up [how I use it](/ai/).
 
 I'm an <a href="https://builder.aws.com/community/heroes/DanielleHeberling" target="_blank" rel="noopener noreferrer">AWS Serverless Hero</a> and co-organize the <a href="https://www.believeinserverless.com/" target="_blank" rel="noopener noreferrer">Believe in Serverless Discord community</a>. I share what I'm learning, including the mistakes, in the hope that it makes things easier for someone else.
 

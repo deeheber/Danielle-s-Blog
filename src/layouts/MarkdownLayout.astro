@@ -1,13 +1,15 @@
 ---
 import { SITE } from "@config"
 import Footer from "@components/Footer.astro"
-import Header from "@components/Header.astro"
+import Header, { type Props as HeaderProps } from "@components/Header.astro"
 import Layout from "./Layout.astro"
+import Main from "./Main.astro"
 
 export interface Props {
   frontmatter: {
     title: string
     description?: string
+    activeNav?: HeaderProps["activeNav"]
   }
 }
 
@@ -18,20 +20,11 @@ const { frontmatter } = Astro.props
   title={`${frontmatter.title} | ${SITE.title}`}
   description={frontmatter.description}
 >
-  <Header activeNav="about" />
-  <main
-    id="main-content"
-    class="pt-8"
-  >
-    <section
-      id="about"
-      class="prose prose-img:border-0 mb-28 max-w-4xl"
-    >
-      <h1 class="text-skin-accent mb-8 text-4xl leading-tight sm:text-5xl">
-        {frontmatter.title}
-      </h1>
+  <Header activeNav={frontmatter.activeNav} />
+  <Main pageTitle={frontmatter.title}>
+    <div class="prose prose-img:border-0 mb-24 max-w-4xl">
       <slot />
-    </section>
-  </main>
+    </div>
+  </Main>
   <Footer />
 </Layout>
