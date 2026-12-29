@@ -194,6 +194,7 @@ test("blog post renders content", async ({ page }) => {
   const article = page.locator("article#article")
   await expect(article).toBeVisible()
   await expect(page.locator("h1.post-title")).toBeVisible()
+  await expect(page.locator("nav a.active")).toHaveAttribute("href", "/blog/")
 })
 
 test("copy button copies code and announces it to screen readers", async ({
