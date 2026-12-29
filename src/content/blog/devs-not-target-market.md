@@ -16,11 +16,11 @@ The year is 2024 in the tech industry. Layoffs and downsizing are everywhere. It
 
 In my part of the world, software engineers are tired of hearing about AI and feel like it is mostly a solution looking for a problem. Everyday users I interact with also echo these sentiments.
 
-To contast this, I'm seeing two groups of people that are very excited about AI 👉🏻 people selling things and business executives/investors at various companies.
+To contrast this, I'm seeing two groups of people that are very excited about AI 👉🏻 people selling things and business executives/investors at various companies.
 
-The motivations of people trying to sell you something is pretty straighforward. They want to sell things to make money for their business.
+The motivations of people trying to sell you something are pretty straightforward. They want to sell things to make money for their business.
 
-The executives/investor's motivations are less clear. Here's my theory, many of them view employing humans as a liability both because dealing with humans can be messy but also because paying employees a salary is expensive and they think that AI can be a substitute.
+The executives'/investors' motivations are less clear. Here's my theory, many of them view employing humans as a liability both because dealing with humans can be messy but also because paying employees a salary is expensive and they think that AI can be a substitute.
 
 A harsh truth is that many businesses exist to make money and to be profitable. If they no longer need to have the expense of paying employee salaries, this can help them move closer to that goal. Most companies **do not** exist for the purpose of providing jobs to people.<sup>1</sup>
 
@@ -48,7 +48,7 @@ Here's some themes I've seen lately with people in positions of power at various
 
 1. They want to do more with less
 
-I would advise being curious. When something isn't working as expected, be willing to adventure outside of your comfort zone to figure why, fix it, and learn new things.
+I would advise being curious. When something isn't working as expected, be willing to adventure outside of your comfort zone to figure out why, fix it, and learn new things.
 
 On the web development front, more places desire to hire "fullstack" engineers. Just doing frontend is not enough for many companies.
 
@@ -56,7 +56,7 @@ On the web development front, more places desire to hire "fullstack" engineers. 
 
 Focus on shipping. It's not enough to only write code, you need to know how to get a full working application into production that satisfies all product requirements. You also need to know how to troubleshoot and diagnose bugs that happen to your users in production.
 
-It's also important to be someone who can be trusted to follow through with what you say you will deliver. If you get stuck on something, it's your responsiblity to ask for help to get the assistance you need to follow through all the way.
+It's also important to be someone who can be trusted to follow through with what you say you will deliver. If you get stuck on something, it's your responsibility to ask for help to get the assistance you need to follow through all the way.
 
 3. They're excited about AI and some want to replace us devs with AI because it is cheaper than paying a salary
 

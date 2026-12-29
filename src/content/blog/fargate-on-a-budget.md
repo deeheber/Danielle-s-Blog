@@ -18,7 +18,7 @@ At the day job, there's a new application that needs to be deployed in a manner 
 - the code is server side and it needs to run longer than 15 minutes
 - this is an internal use app, it can tolerate occasional disruptions
 - non-engineering stakeholders should be able to access this application
-- the application will be used by fewer then 10 people and there will be periods of time where no one will be using it
+- the application will be used by fewer than 10 people and there will be periods of time where no one will be using it
 - it is faster to get approval if we use Amazon Web Services, because we currently use AWS heavily
 
 ## A Solution

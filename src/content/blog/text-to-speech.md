@@ -48,6 +48,6 @@ Again much like the Dynamo limit, there are also some <a href="https://docs.aws.
 
 Unrelated to scaling to allow for larger file processing, I’d like to build a frontend for this application along with a login/auth. For simplicity sake, I temporarily added the `public-read` ACL to the audio files that are uploaded to the FileStore s3 bucket. That would be a serious issue, if we wanted to ensure those files weren’t accessible to the public. For studying purposes, I don’t really mind, so this setup works for this particular use case.
 Closing
-This was a really fun and useful project, not only with getting the hands on experience exploring an AWS service that is new to me...but also by building something meaningful that I can use to continue to improve myself via studying for my AWS certification exams while on the go.
+This was a really fun and useful project, not only with getting hands-on experience exploring an AWS service that is new to me...but also by building something meaningful that I can use to continue to improve myself via studying for my AWS certification exams while on the go.
 
 The full repository can be found <a href="https://github.com/deeheber/text-to-speech-converter" target="_blank" rel="noopener noreferrer">here</a>. Hope it helps inspire you to go out and build something that is both fun and meaningful.

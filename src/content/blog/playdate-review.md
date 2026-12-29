@@ -23,12 +23,12 @@ The CEO and co-founder of Panic gave <a href="https://gdcvault.com/play/1034707/
 
 These are some things that I enjoyed about the Playdate:
 
-- You get 24 free games (also called "season one") 2 games delievered each week until you have them all. It's delightful to see that notification light that there's new games to play at the beginning of owning this game system.
+- You get 24 free games (also called "season one") 2 games delivered each week until you have them all. It's delightful to see that notification light that there's new games to play at the beginning of owning this game system.
 - Games aren't limited to their catalog, you can also build your own games using <a href="https://play.date/dev/" target="_blank" rel="noopener noreferrer">their SDK</a> or side load games from places such as <a href="https://itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>.
-- The crank as an input device is surpisingly delightful and unique.
+- The crank as an input device is surprisingly delightful and unique.
 - Most games have enhanced details. We're talking beautiful storytelling, visuals, and music.
 - This game system is minimally connected to the internet to allow downloading of games, but otherwise there aren't distractions that would exist on a smart phone.
-- The battery life has been great so far. Marketing copy for this product boasts 8 hours when playing games and 14 days while in standby clock mode. This has matched my experience. They also use a generic usb-c charger as well, so it's likely you already have the plug/cord for it (though it comes with one).
+- The battery life has been great so far. Marketing copy for this product boasts 8 hours when playing games and 14 days while in standby clock mode. This has matched my experience. They also use a generic USB-C charger as well, so it's likely you already have the plug/cord for it (though it comes with one).
 
 ## Oh.
 
@@ -56,6 +56,6 @@ Also anything Panic creates, I know will be high quality and well thought out.
 
 Panic holds a special place in my heart. Back when I recently relocated to Portland, OR I was looking to get out of my current company and saw that they had an open customer support role. I was currently working in customer support, but moonlighting by taking night/weekend classes at a local code school to switch into being a software engineer. I went into their office and did the full interview round (including an interview with their CEO, Cabel Sasser). The next day I received the nicest rejection email from Cabel stating that they really liked me, but think that I would be better suited to becoming a software engineer and recommended that I continue down that path.
 
-Anyway I highly recommend the Playdate and anything that Panic creates, because I know it will be high quality in terms of the aesthetics and story telling.
+Anyway I highly recommend the Playdate and anything that Panic creates, because I know it will be high quality in terms of the aesthetics and storytelling.
 <br />
 <br />

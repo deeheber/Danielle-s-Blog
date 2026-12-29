@@ -13,7 +13,7 @@ Previously, I had used <a href="https://aws.amazon.com/serverless/sam/" target="
 
 Disclaimer that at the time of writing the <a href="https://aws.amazon.com/blogs/developer/announcing-aws-cloud-development-kit-v2-developer-preview/" target="_blank" rel="noopener noreferrer">CDK v2 is in developer preview</a>. This blog post will use CDK v1.
 
-If you want to skip ahead, take a look the finished project <a href="https://github.com/deeheber/note-service-next-generation/tree/blog-post" target="_blank" rel="noopener noreferrer">here</a>.
+If you want to skip ahead, take a look at the finished project <a href="https://github.com/deeheber/note-service-next-generation/tree/blog-post" target="_blank" rel="noopener noreferrer">here</a>.
 
 ## Setup
 
@@ -61,7 +61,7 @@ const api = new GraphqlApi(this, "NotesApi", {
 })
 ```
 
-The schema property points to a file in the repository. You can also provide this inline if your prefer. The schema needs to be well formed in order to have a successful deploy of the stack.
+The schema property points to a file in the repository. You can also provide this inline if you prefer. The schema needs to be well formed in order to have a successful deploy of the stack.
 
 ## Between the API and DataStore
 
@@ -71,7 +71,7 @@ The basic flow for GraphQL is:
 schema => resolver => data source
 ```
 
-The schema is your API contract. It says here's my query and mutation definitions in this API and he's what I expect to receive back from this specific query or mutation. Each field in that schema definition can be connected to a resolver that connects to the datasource.
+The schema is your API contract. It says here's my query and mutation definitions in this API and here's what I expect to receive back from this specific query or mutation. Each field in that schema definition can be connected to a resolver that connects to the datasource.
 
 For example our Query to get a note by id looks like this
 
@@ -79,7 +79,7 @@ For example our Query to get a note by id looks like this
   getNote(id: ID!): Note
 ```
 
-It takes an `id` parameter and expectes a `Note` to be returned. A `Note` is defined in the schema to look like this
+It takes an `id` parameter and expects a `Note` to be returned. A `Note` is defined in the schema to look like this
 
 ```graphql
 type Note {
@@ -128,7 +128,7 @@ getDs.createResolver({
 })
 ```
 
-The final step is to ensure our Lamba has proper permissions to perform operations on DynamoDB, so let's send it the table name as an environment variable and grant it read permissions.
+The final step is to ensure our Lambda has proper permissions to perform operations on DynamoDB, so let's send it the table name as an environment variable and grant it read permissions.
 
 ```typescript
 getLambda.addEnvironment("TABLE_NAME", notesTable.tableName)

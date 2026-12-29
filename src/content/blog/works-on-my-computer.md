@@ -7,7 +7,7 @@ slug: works-on-my-computer
 tags: ["serverless", "devops", "opinion"]
 ---
 
-> Disclaimer: This is an opinionated post based off of my own experience. Your experience and opinions may differ and that is okay. I welcome your respectful and engaged conversation. Most of my cloud experience is with Amazon Web Services, so this post will be AWS heavy. A lot of this applicable to other cloud providers though.
+> Disclaimer: This is an opinionated post based off of my own experience. Your experience and opinions may differ and that is okay. I welcome your respectful and engaged conversation. Most of my cloud experience is with Amazon Web Services, so this post will be AWS heavy. A lot of this is applicable to other cloud providers though.
 
 ## Scenario #1: Working on a serverless first team
 

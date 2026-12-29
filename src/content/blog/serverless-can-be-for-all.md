@@ -40,11 +40,11 @@ On an individual level, I loved my job and really enjoyed writing code to solve 
 
 One day, my boss asked me to review a pull request in which he was experimenting with using a serverless architecture to create a chatbot. The idea was to experiment with a smaller tool used internally to see if this type of architecture might work for customer-facing production applications. I immediately had many questions and became hooked on this type of application building.
 
-## Changes in Development Workflow and Minset Post-Serverless
+## Changes in Development Workflow and Mindset Post-Serverless
 
 Fast forward a few months. At this point, I was no longer focused on provisioning and managing Docker containers. Instead, I was utilizing managed services (in this case AWS) to do this work for me. Now that I had the extra mental bandwidth, I could spend time focusing on writing business logic. A mentor once told me that as a software engineer we’re paid to solve problems not to write code — and since I had begun to digest the concept of serverless, I had a better grasp on what that exactly meant.
 
-Here’s a few highlights of things that noticed from a technical standpoint that needed to shift:
+Here’s a few highlights of things that I noticed from a technical standpoint that needed to shift:
 
 - Viewing logs in the cloud provider can be very helpful in troubleshooting code not working as expected.
 - Local testing is possible with tooling, but it doesn’t completely replace deploying your application and testing it out in the cloud.
@@ -58,7 +58,7 @@ Here’s a few highlights of things that noticed from a technical standpoint tha
 
 Many people mark the start of serverless with the launch of AWS Lambda in late 2014. If you think about it, it really wasn’t that long ago. Serverless as a concept is still in its early stages, so is the community surrounding it.
 
-I do a lot of time thinking about the serverless community, the degree to which it’s evolved in this short amount of time, and the direction I believe it should go in. It might sound like an oversimplification, but I believe the most important thing that we need to intentionally focus on in regards to evolving the serverless ecosystem is inclusion. We **must** do everything possible to attract folks from all backgrounds in order to make the community stronger and to build better applications that more accurately reflect the diverse user base we serve. It’s also crucial to continue asking what that looks like: _how_ do we speak to various individuals and groups? It’s not a static answer.
+I spend a lot of time thinking about the serverless community, the degree to which it’s evolved in this short amount of time, and the direction I believe it should go in. It might sound like an oversimplification, but I believe the most important thing that we need to intentionally focus on in regards to evolving the serverless ecosystem is inclusion. We **must** do everything possible to attract folks from all backgrounds in order to make the community stronger and to build better applications that more accurately reflect the diverse user base we serve. It’s also crucial to continue asking what that looks like: _how_ do we speak to various individuals and groups? It’s not a static answer.
 
 For now, I’ve come up with an answer in my own personal work and life: speaking to as many different groups in as many different locations as possible. Earlier in December, I spoke alongside Stackery’s Ecosystem’s Director, Farrah Campbell at <a href="https://www.stackery.io/blog/reinvent-danielle-talk/" target="_blank" rel="noopener noreferrer">AWS re:Invent in Las Vegas</a>.
 

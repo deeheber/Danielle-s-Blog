@@ -34,7 +34,7 @@ We were tasked to build a "smart" shopping list over the course of 10 weeks. Dur
 
 ### Features
 
-- Login and customized views based off of whom logged in
+- Login and customized views based off of who logged in
 - Create a new list
 - Add an item to the list and set the urgency level (soon, kind of soon, not so soon)
 - Delete an item from the list

@@ -22,7 +22,7 @@ After moving out of Portland into the suburbs, I noticed that the site was not a
 
 Behind the scenes, this site is using AWS Serverless technologies. <a href="https://aws.amazon.com/s3/" target="_blank" rel="noopener noreferrer">S3</a> hosts site assets, a <a href="https://aws.amazon.com/step-functions/" target="_blank" rel="noopener noreferrer">Step Function</a> updates the site, and <a href="https://aws.amazon.com/eventbridge/scheduler/" target="_blank" rel="noopener noreferrer">EventBridge Scheduler</a> triggers the Step Function every 10 minutes.
 
-I made the decision to **not** put <a href="https://aws.amazon.com/cloudfront/" target="_blank" rel="noopener noreferrer">CloudFront</a> in front of this S3 Bucket, because this is a region specific website. Most people viewing this site live in the area and adding a CDN feels like unnecessary complexity given the use case. As a result, the site renders of `HTTP` rather than `HTTPS`.
+I made the decision to **not** put <a href="https://aws.amazon.com/cloudfront/" target="_blank" rel="noopener noreferrer">CloudFront</a> in front of this S3 Bucket, because this is a region specific website. Most people viewing this site live in the area and adding a CDN feels like unnecessary complexity given the use case. As a result, the site renders over `HTTP` rather than `HTTPS`.
 
 Here's a breakdown of what the Step Function workflow does:
 
@@ -49,7 +49,7 @@ More info on L1 vs L2 constructs <a href="https://docs.aws.amazon.com/cdk/v2/gui
 
 ### Issue 2: HTML Generation
 
-Step Functions have <a href="https://aws.amazon.com/about-aws/whats-new/2021/09/aws-step-functions-200-aws-sdk-integration/" target="_blank" rel="noopener noreferrer">direct integrations</a> with many services. The advantage of this is you do not have write a Lambda Function to make those AWS SDK calls and can save money as well as enjoy the built in error/retry logic that comes with the Step Function service. I used the direct integration for the two calls to DynamoDB and it worked quite well.
+Step Functions have <a href="https://aws.amazon.com/about-aws/whats-new/2021/09/aws-step-functions-200-aws-sdk-integration/" target="_blank" rel="noopener noreferrer">direct integrations</a> with many services. The advantage of this is you do not have to write a Lambda Function to make those AWS SDK calls and can save money as well as enjoy the built in error/retry logic that comes with the Step Function service. I used the direct integration for the two calls to DynamoDB and it worked quite well.
 
 When it came to generating HTML and using the S3 PutObject, the direct integration added quotes around the HTML. This resulted in an HTML document that looked similar to `"<h1>My site<h1>"`. The extra quotation marks caused the page to not render properly in the browser. I eventually got this working with a Lambda Function by <a href="https://github.com/deeheber/weather-site/blob/blog-post/src/functions/update-site.ts#L68" target="_blank" rel="noopener noreferrer">sending the Body as a Buffer</a>, but I prefer the direct integration.
 

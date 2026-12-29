@@ -13,7 +13,7 @@ It was a cold and rainy day as I sat alone in my home office debugging Webpack c
 
 ## Taking a break.
 
-As my hunger grew stronger, I decided to give in and went to lunch. Being able to step away and temporarily detach my mind from the task at hand was just what I needed to approach this problem with a fresh approach full of new things to try.
+As my hunger grew stronger, I decided to give in and go to lunch. Being able to step away and temporarily detach my mind from the task at hand was just what I needed to approach this problem with a fresh approach full of new things to try.
 
 Time and time again, the act of taking a break has helped immensely both for getting meaningful work done and for my overall mental state.
 
@@ -23,12 +23,12 @@ Photo by <a href="https://unsplash.com/@sanderdalhuisen?utm_source=unsplash&utm_
 My top three activities while taking a break throughout the workday are:
 
 1. Take a walk outside if weather isn't too bad.
-2. Change my surroundings. This could mean working at nearby coffee shop or moving from a desk to a couch. The context switching required to get up and move also helps to refocus.
+2. Change my surroundings. This could mean working at a nearby coffee shop or moving from a desk to a couch. The context switching required to get up and move also helps to refocus.
 3. Read a book. Bonus points if it is a physical copy or on an e-reader. It's important to not stare at the same screen all day.
 
 <a href="https://fortune.com/2021/07/06/kickstarter-four-day-work-week-2022/" target="_blank" rel="noopener noreferrer">Some companies</a> are planning to take this idea a step further and are piloting a four day work week. Personally, I'm really interested to see how the rise of remote/hybrid workplaces as a result of the COVID-19 pandemic affects workers' break frequency. Curious to see if it goes up or down. In the meantime, I'm happy I get to work on a <a href="https://www.koan.co/company/about" target="_blank" rel="noopener noreferrer">team</a> that facilitates working with purpose, built on a culture that supports transparency, autonomy and inclusivity.
 
-**Four-day weeks and hybrid workplaces don't mean less work—just a more honest accounting of what already goes on.** The standard work week in the USA is currently 40 hours, but no one is actually productive that entire time. I set up a poll on Twitter to get some data points on this and here's the results.
+**Four-day weeks and hybrid workplaces don't mean less work—just a more honest accounting of what already goes on.** The standard work week in the USA is currently 40 hours, but no one is actually productive that entire time. I set up a poll on Twitter to get some data points on this and here are the results.
 
 ![twitterPoll](/assets/twitterPoll.png)
 

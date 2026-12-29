@@ -16,9 +16,9 @@ The endless scrolling and constant notifications are designed to make users open
 
 Free social media sites in particular are probably the worst offenders. The model of how they make money is through advertisers, so they're incentivized to keep you on their site as long as they can in order to collect as much data about you to share with advertisers. They're also hoping your eyes read the ads to prompt you to purchase something you normally wouldn't. In this case you're truly "paying" with your attention.
 
-Outrage and arguing drives the most engagement, so many of these sites will prioritize blog in your feed that will outrage you into engaging. On top of that, everything just feels dehumanized because we're communicating in text and can't actually see the person we are communicating with. Excluding the bots, there are humans on the other side of these blog. It's easy to forget that.
+Outrage and arguing drives the most engagement, so many of these sites will prioritize posts in your feed that will outrage you into engaging. On top of that, everything just feels dehumanized because we're communicating in text and can't actually see the person we are communicating with. Excluding the bots, there are humans on the other side of these posts. It's easy to forget that.
 
-As far as I'm concerned, I'd love to see surveilance capitalism end because it is ruining many people's ability to pay attention to what's really important in life. The first step is realizing what is going on, so we can work together to create meaningful change in society.
+As far as I'm concerned, I'd love to see surveillance capitalism end because it is ruining many people's ability to pay attention to what's really important in life. The first step is realizing what is going on, so we can work together to create meaningful change in society.
 
 ## Coping Mechanisms I've been Using
 
@@ -38,11 +38,11 @@ Taking some time out of the day to just focus on breathing has been helpful for 
 
 ### Read books and physically write down notes
 
-The medium in which you consume content influences how you consume it. For example social media blog are generally short blips of thoughts. So your mind spends time hopping around from thought to thought. I've found reading entire books to be helpful. A book is one cohesive thought and they're generally free of distractions such as advertising.
+The medium in which you consume content influences how you consume it. For example social media posts are generally short blips of thoughts. So your mind spends time hopping around from thought to thought. I've found reading entire books to be helpful. A book is one cohesive thought and they're generally free of distractions such as advertising.
 
 Whenever I need to take notes, I find physically writing things down helps me to retain the information. If I type it out on my computer, I find myself opening a second tab and navigating to various websites.
 
-For reading and note taking I use a <a href="https://onyxboox.com/boox_nova3" target="_blank" rel="noopener noreferrer">Boox Nova 3</a> with very few apps installed on it, because I don't like having many pieces of paper and notebooks laying around.
+For reading and note taking I use a <a href="https://onyxboox.com/boox_nova3" target="_blank" rel="noopener noreferrer">Boox Nova 3</a> with very few apps installed on it, because I don't like having many pieces of paper and notebooks lying around.
 
 ### Chase flow states
 
@@ -50,6 +50,6 @@ Have you ever started working on a task and just had so much fun with it that ti
 
 ## Closing
 
-If you're like me and are having troubles focusing on things that matter in your life, know that you're not alone and it's not completely your fault. There are small things that you can do; however, we need a big societal change as well.
+If you're like me and are having trouble focusing on things that matter in your life, know that you're not alone and it's not completely your fault. There are small things that you can do; however, we need a big societal change as well.
 
-This post was inspired from my life experience as well as from reading <a href="https://stolenfocusbook.com/" target="_blank" rel="noopener noreferrer">Stolen Focus</a>. If you're interested in learning more, this book is a great place to start. All of the products I mentioned in this post are things that have helped me in my life, and I am not getting compensated to endorse.
+This post was inspired by my life experience as well as from reading <a href="https://stolenfocusbook.com/" target="_blank" rel="noopener noreferrer">Stolen Focus</a>. If you're interested in learning more, this book is a great place to start. All of the products I mentioned in this post are things that have helped me in my life, and I am not getting compensated to endorse them.

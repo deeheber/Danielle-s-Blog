@@ -18,7 +18,7 @@ As someone who used to support the Squarespace developer platform, I'm very awar
 
 ## Requirements
 
-I wanted something that was minimalist, accessible, looks great on various screen sizes, customizable, and easy to add more blog. I also wanted full access and ownership of all of the code. This way, I could have the freedom to easily move my entire site elsewhere if I so chose to.
+I wanted something that was minimalist, accessible, looks great on various screen sizes, customizable, and easy to add more posts. I also wanted full access and ownership of all of the code. This way, I could have the freedom to easily move my entire site elsewhere if I so chose to.
 
 ## Enter Gatsby
 
@@ -32,12 +32,12 @@ Gatsby also has great <a href="https://www.gatsbyjs.org/docs/" target="_blank" r
 
 I am personally not a huge fan of React router, so I was delighted when I learned that <a href="https://reach.tech/router" target="_blank" rel="noopener noreferrer">Reach Router</a> comes with Gatsby. Major bonus is that it is highly accessible, since Reach Router was created with accessible navigation at its core.
 
-Gatsby has a great plugin eecosystem. Some of these plugins are maintained by Gatsby while others are maintained by various open source developers. Here are a few that I like...though there are many more to explore:
+Gatsby has a great plugin ecosystem. Some of these plugins are maintained by Gatsby while others are maintained by various open source developers. Here are a few that I like...though there are many more to explore:
 
 - <a href="https://www.gatsbyjs.org/packages/gatsby-plugin-react-helmet/" target="_blank" rel="noopener noreferrer">React Helmet </a>makes it a breeze to enhance the SEO of your website.
 - <a href="https://www.gatsbyjs.org/packages/gatsby-plugin-typography/" target="_blank" rel="noopener noreferrer">Typography </a>allows easy use of adding a prebuilt typography theme.
-- <a href="https://www.gatsbyjs.org/packages/gatsby-plugin-offline/" target="_blank" rel="noopener noreferrer">Offline </a>adds a service worker to your site to allow it work offline and when there are bad network connections.
-- <a href="https://www.gatsbyjs.org/packages/gatsby-plugin-feed/" target="_blank" rel="noopener noreferrer">Feed </a>creats an RSS feed or feeds for your site.
+- <a href="https://www.gatsbyjs.org/packages/gatsby-plugin-offline/" target="_blank" rel="noopener noreferrer">Offline </a>adds a service worker to your site to allow it to work offline and when there are bad network connections.
+- <a href="https://www.gatsbyjs.org/packages/gatsby-plugin-feed/" target="_blank" rel="noopener noreferrer">Feed </a>creates an RSS feed or feeds for your site.
 
 You can deploy a Gatsby site nearly anywhere you want. There are plugins to make deploying to an S3 bucket or on Netflify super easy. <a href="https://www.gatsbyjs.org/docs/deploying-and-hosting/" target="_blank" rel="noopener noreferrer">The docs</a> have a list of ideas for hosting if you aren't sure with instructions on how to deploy to those different platforms.
 
@@ -45,18 +45,18 @@ You can deploy a Gatsby site nearly anywhere you want. There are plugins to make
 
 This one is mostly a first world problem, but the starter template that I decided to go with used some coding conventions that don't match my style, so I ended up spending some time doing things like getting rid of dangling commas, adding semicolons etc.
 
-I think this may possibly have been due to the service worker, but I found that my site was very aggressibely cached. Lots of times when I made a change, it would not show on localhost until I did a hard refresh.
+I think this may possibly have been due to the service worker, but I found that my site was very aggressively cached. Lots of times when I made a change, it would not show on localhost until I did a hard refresh.
 
-Not directly Gatsby related, but I attempted to use <a href="https://www.netlify.com/docs/form-handling/" target="_blank" rel="noopener noreferrer">Netlify forms</a>, followed the docs, and still could not get the form the reliably submit. I filed an issue with Gatsby. They were amazing and replied super fast. We eventually decided the issue most likely was something on Netfliy's side. After more troubleshooting and talking with Netlify's support, I decided to give up on that since I wanted to ensure my form would reliably submit as I did not want to miss any messages and there are many other options out there to create a form.
+Not directly Gatsby related, but I attempted to use <a href="https://www.netlify.com/docs/form-handling/" target="_blank" rel="noopener noreferrer">Netlify forms</a>, followed the docs, and still could not get the form to reliably submit. I filed an issue with Gatsby. They were amazing and replied super fast. We eventually decided the issue most likely was something on Netlify's side. After more troubleshooting and talking with Netlify's support, I decided to give up on that since I wanted to ensure my form would reliably submit as I did not want to miss any messages and there are many other options out there to create a form.
 
 ## The Future
 
 I view pretty much every project of mine as a living, breathing entity that is never complete. I'm keeping track of ideas of things I'd like to implement in the future on <a href="https://github.com/deeheber/danielle-heberling-dot-xyz/issues" target="_blank" rel="noopener noreferrer">GitHub</a>. Feel free to contribute if you'd like.
 
-In addition to my issues listed on GitHub, I also think I'd like to deploy the site to an S3 bucket (it is currently hosted on Netlify) to make integration with other AWS services easier. For now, I think thinking I'd like to put that bucket behind a CloudFront distribution that can talk to a Lambda which processes the form and then sends me a customized email with the form submission info via SES and utilizes Cloud Monkey. Ok now I'm just making up fictional AWS services, I'll stop.
+In addition to my issues listed on GitHub, I also think I'd like to deploy the site to an S3 bucket (it is currently hosted on Netlify) to make integration with other AWS services easier. For now, I'm thinking I'd like to put that bucket behind a CloudFront distribution that can talk to a Lambda which processes the form and then sends me a customized email with the form submission info via SES and utilizes Cloud Monkey. Ok now I'm just making up fictional AWS services, I'll stop.
 
 ## Final Thoughts
 
 Working with Gatsby has been a joy. The community is so kind and helpful, and the docs are very detailed/searchable. Anytime I had a question 99% of the time, I could find it through a quick search since someone else had already asked the same question I was.
 
-Gatsby is a great tool that can be used for various things such as a personal blog or a documentation site. In my opinion, it really shines with the various CMS options that you can connect to a Gatsby frontend. This is very helpful if you have people who don't know how to code or don't want to code updating or adding new blog blog or other content. They can add their content while the developer can work on customizing how the website or web app looks. I give Gatsby a 10/10...would use again.
+Gatsby is a great tool that can be used for various things such as a personal blog or a documentation site. In my opinion, it really shines with the various CMS options that you can connect to a Gatsby frontend. This is very helpful if you have people who don't know how to code or don't want to code updating or adding new blog posts or other content. They can add their content while the developer can work on customizing how the website or web app looks. I give Gatsby a 10/10...would use again.

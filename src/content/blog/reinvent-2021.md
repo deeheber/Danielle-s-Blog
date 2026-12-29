@@ -41,7 +41,7 @@ Notable changes include:
 
 ### Why it's exciting
 
-AWS took customer feedback and addressed some of the common painpoints with the original release of CDK. To me, these changes show maturity in the tool and increases my confidence in using it for production workloads.
+AWS took customer feedback and addressed some of the common pain points with the original release of CDK. To me, these changes show maturity in the tool and increases my confidence in using it for production workloads.
 
 ## 3. <a href="https://aws.amazon.com/blogs/aws/sustainability-pillar-well-architected-framework/" target="_blank" rel="noopener noreferrer">Sustainability Pillar for AWS Well-Architected Framework</a>
 

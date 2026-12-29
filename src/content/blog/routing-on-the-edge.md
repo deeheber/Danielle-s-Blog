@@ -31,7 +31,7 @@ Our CI process delivers build artifacts into S3 at `/commit/[commit sha]`.
 
 When a developer wants to “live preview” their recent commit, they need to add `/commit/<their commit SHA>` to the end of our staging app domain.
 
-Each `index.html` file in this S3 bucket references static assets (CSS/JS files) hosted on a separate `frontend-builds subdomain`. This domain pointed at a second CloudFront CDN with a second S3 bucket as its origin. Serving these as CDN-friendly, immutable assets saves significant compute (money) for resources that don't need Lambda@Edge.
+Each `index.html` file in this S3 bucket references static assets (CSS/JS files) hosted on a separate `frontend-builds` subdomain. This domain is pointed at a second CloudFront CDN with a second S3 bucket as its origin. Serving these as CDN-friendly, immutable assets saves significant compute (money) for resources that don't need Lambda@Edge.
 
 ## Inside the Lambda "router" function
 

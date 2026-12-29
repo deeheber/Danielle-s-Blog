@@ -16,7 +16,7 @@ As a software developer with a few years of experience, recruiters often message
 
 In my experience both online and offline when you get a group of software developers together, people have opinions. Strong opinions that sometimes transform into a way that people self identify as a developer.
 
-Here's some examples of said opinions:
+Here are some examples of said opinions:
 
 - Monolith vs Microservices
 - Containers vs Serverless

@@ -19,7 +19,7 @@ I don't want to write an overview or "getting started" guide, because you can re
 
 ## The Problem
 
-A promise of serverless is being able focus on business logic instead of infrastructure. While I agree with this goal, I don't think it has been fully achieved yet in practice.
+A promise of serverless is being able to focus on business logic instead of infrastructure. While I agree with this goal, I don't think it has been fully achieved yet in practice.
 
 Unless you're someone who has a background in operations or cloud, it can be difficult to get started. Once you get started, it can be challenging to move fast...let alone move fast with a team.
 

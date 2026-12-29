@@ -17,7 +17,7 @@ The other day, I was answering some questions a coworker had about EventBridge. 
 
 After that conversation, I couldn't stop thinking about it. So I threw together a quick CDK stack and it works!
 
-![Lambda Cloudwatch logs](/assets/cw-log.png)
+![Lambda CloudWatch logs](/assets/cw-log.png)
 
 ## Try it yourself
 
@@ -26,14 +26,14 @@ I've made my quick CDK stack public <a href="https://github.com/deeheber/eventbr
 **This stack contains**
 
 - A rule with emojis only in the Event Pattern on the `default` event bus
-- A Lambda as the target of the rule that will be invoked and logs the event
+- A Lambda as the target of the rule that will be invoked and log the event
 
 ### Steps
 
 1. Clone the repo
 2. Configure your AWS credentials locally if you have not yet
 3. `npm i && npm run cdk deploy` to deploy the stack
-4. Put events on the default event bus with either the <a href="https://awscli.amazonaws.com/v2/documentation/api/latest/reference/events/put-events.html" target="_blank" rel="noopener noreferrer">CLI</a>, and AWS SDK, or in the AWS console. The event pattern is `detailType: ['💩']` and `source: ['🐶']`.
+4. Put events on the default event bus with either the <a href="https://awscli.amazonaws.com/v2/documentation/api/latest/reference/events/put-events.html" target="_blank" rel="noopener noreferrer">CLI</a>, an AWS SDK, or in the AWS console. The event pattern is `detailType: ['💩']` and `source: ['🐶']`.
 5. Check the Lambda's CloudWatch logs to see that it has been invoked
 
 ## Closing

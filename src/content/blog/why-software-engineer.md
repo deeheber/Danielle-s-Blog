@@ -18,7 +18,7 @@ Growing up in the early 1990’s the internet was still a pretty new idea to the
 
 Fast forward a few years to university as a music education major. As a creative, I primarily surrounded myself with other people in various artistic disciplines. I was generally a more analog person as I saw technology to be robotic, calculated, and lacking the raw human emotion that went into creating good art.
 
-This was until I had to take a music technology class as a requirement for my degree. In this class, we were taught how to use technologies like Finale, Garage Band, and Band in a Box. In this class, I learned that I could utilize technology to not only create my art, but to make it better. After completing that course, I often found myself researching and buying the next Apple product/upgrading it probably beyond what I actually needed just because I could.
+This was until I had to take a music technology class as a requirement for my degree. In this class, we were taught how to use technologies like Finale, GarageBand, and Band in a Box. In this class, I learned that I could utilize technology to not only create my art, but to make it better. After completing that course, I often found myself researching and buying the next Apple product/upgrading it probably beyond what I actually needed just because I could.
 
 ## The Tech Support Years
 
