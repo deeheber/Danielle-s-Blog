@@ -1,5 +1,6 @@
 ---
 title: Pour one out for Infrastructure Composer
+slug: pour-one-out-for-infrastructure-composer
 author: Danielle Heberling
 pubDatetime: 2026-10-02T12:00:00Z
 featured: false

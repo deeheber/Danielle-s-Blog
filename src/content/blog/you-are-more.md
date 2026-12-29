@@ -1,6 +1,7 @@
 ---
 author: Danielle Heberling
 title: You Are More Than Your Tech Choices
+slug: you-are-more
 pubDatetime: 2021-05-22T21:12:03.284Z
 description: You Are More Than Your Tech Choices
 tags: ["career", "opinion"]

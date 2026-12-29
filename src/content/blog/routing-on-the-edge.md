@@ -1,6 +1,7 @@
 ---
 author: Danielle Heberling
 title: Routing on the Edge
+slug: routing-on-the-edge
 pubDatetime: 2021-09-09T22:12:03.284Z
 description: Routing on the Edge
 canonicalURL: https://medium.com/developing-koan/routing-on-the-edge-913eb00da742

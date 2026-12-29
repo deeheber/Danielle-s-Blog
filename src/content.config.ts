@@ -1,5 +1,6 @@
 import { glob } from "astro/loaders"
-import { defineCollection, z } from "astro:content"
+import { z } from "astro/zod"
+import { defineCollection } from "astro:content"
 
 import { SITE } from "@config"
 
@@ -11,6 +12,7 @@ const blog = defineCollection({
       pubDatetime: z.date(),
       modDatetime: z.date().optional().nullable(),
       title: z.string(),
+      slug: z.string().min(1),
       featured: z.boolean().optional(),
       draft: z.boolean().optional(),
       tags: z.array(z.string()).default(["others"]),

@@ -2,6 +2,7 @@
 author: Danielle Heberling
 pubDatetime: 2020-06-26T22:12:03.284Z
 title: Building My Own Jamstack
+slug: building-my-own-jamstack
 description: Building My Own Jamstack
 tags: ["aws", "devops", "tutorial"]
 ---

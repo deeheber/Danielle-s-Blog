@@ -23,7 +23,7 @@ Open http://localhost:4321/.
 | Talks                               | `src/data/speakingData.json`            |
 | Site metadata, social links, locale | `src/config.ts`                         |
 
-Frontmatter fields are defined in `src/content.config.ts`. Before renaming a post, read [post URLs](AGENTS.md#post-urls).
+Frontmatter fields are defined in `src/content.config.ts`. Before changing a slug, read [post URLs](AGENTS.md#post-urls).
 
 Images go in `public/assets/` ([limits](AGENTS.md#images)). Run `npm run compress-images` after adding one (macOS only).
 

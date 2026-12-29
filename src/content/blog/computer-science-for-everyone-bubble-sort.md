@@ -2,6 +2,7 @@
 author: Danielle Heberling
 pubDatetime: 2020-04-10T22:12:03.284Z
 title: Computer Science for Everyone - Bubble Sort
+slug: computer-science-for-everyone-bubble-sort
 description: Computer Science for Everyone - Bubble Sort
 tags: ["tutorial", "javascript"]
 ---

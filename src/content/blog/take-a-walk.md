@@ -1,5 +1,6 @@
 ---
 title: The Secret to Getting More Done
+slug: take-a-walk
 author: Danielle Heberling
 pubDatetime: 2021-07-14T22:12:03.284Z
 description: The Secret to Getting More Done

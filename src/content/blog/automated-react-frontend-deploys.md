@@ -2,6 +2,7 @@
 author: Danielle Heberling
 pubDatetime: 2019-08-29T22:12:03.284Z
 title: Automated React Frontend Deploys
+slug: automated-react-frontend-deploys
 description: Automated React Frontend Deploys
 tags: ["aws", "javascript", "tutorial", "cloudformation"]
 ---
