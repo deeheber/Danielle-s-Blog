@@ -1,5 +1,6 @@
 ---
 title: Upgrading to CDK v2 for TypeScript
+slug: upgrade-to-cdk-v2
 author: Danielle Heberling
 pubDatetime: 2022-01-18T22:12:03.284Z
 description: Upgrading to CDK v2 for TypeScript

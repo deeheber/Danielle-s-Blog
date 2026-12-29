@@ -2,6 +2,7 @@
 author: Danielle Heberling
 pubDatetime: 2026-01-17T10:12:03.284Z
 title: Use Social Media Mindfully
+slug: mindful-social-media
 description: Danielle's approach to social media in 2026
 tags: ["opinion"]
 ---

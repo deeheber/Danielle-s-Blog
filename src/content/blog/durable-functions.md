@@ -2,6 +2,7 @@
 author: Danielle Heberling
 pubDatetime: 2026-03-01T12:12:03.284Z
 title: I Rewrote My Step Function as a Durable Function
+slug: durable-functions
 description: My journey rewriting an old project to learn about Lambda durable functions
 tags: ["aws", "serverless", "tutorial"]
 ---

@@ -4,7 +4,7 @@
 Deploys to Cloudflare Pages automatically from the main branch.
 
 ## Post URLs
-`slug` frontmatter sets a post's URL, even though it isn't in the content schema. Without it, the filename does. Don't remove or change a slug, or rename a post without one, since that breaks the published URL.
+`slug` frontmatter sets a post's URL. Don't change the slug of a published post without a redirect in `public/_redirects`, or give two posts the same one.
 
 ## Dependencies
 Installing dependencies on macOS can drop Linux-only optional packages from `package-lock.json`. If Linux `npm ci` fails with `Missing: ... from lock file`, regenerate the lockfile in Linux:

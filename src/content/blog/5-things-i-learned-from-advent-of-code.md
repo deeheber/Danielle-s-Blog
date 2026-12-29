@@ -2,6 +2,7 @@
 author: Danielle Heberling
 pubDatetime: 2020-12-30T22:12:03.284Z
 title: 5 Things I Learned from Advent of Code
+slug: 5-things-i-learned-from-advent-of-code
 description: 5 Things I Learned from Advent of Code
 tags: ["tutorial", "opinion"]
 ---

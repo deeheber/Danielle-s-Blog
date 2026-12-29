@@ -2,6 +2,7 @@
 author: Danielle Heberling
 pubDatetime: 2020-09-08T22:12:03.284Z
 title: Computer Science for Everyone - Queues
+slug: computer-science-for-everyone-queues
 description: Computer Science for Everyone - Queues
 tags: ["tutorial", "javascript"]
 ---

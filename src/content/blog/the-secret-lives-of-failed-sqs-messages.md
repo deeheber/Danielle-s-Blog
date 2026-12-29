@@ -2,6 +2,7 @@
 author: Danielle Heberling
 pubDatetime: 2019-09-18T22:12:03.284Z
 title: The Secret Lives of Failed SQS Messages
+slug: the-secret-lives-of-failed-sqs-messages
 description: The Secret Lives of Failed SQS Messages
 canonicalURL: https://www.stackery.io/blog/secret-lives-of-failed-sqs-messages
 tags: ["aws", "serverless", "tutorial", "cloudformation"]

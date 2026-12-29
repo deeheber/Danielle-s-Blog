@@ -1,5 +1,6 @@
 ---
 title: Building a Text to Speech Converter with AWS Polly
+slug: text-to-speech
 author: Danielle Heberling
 pubDatetime: 2019-05-06T22:12:03.284Z
 description: Building a Text to Speech Converter with AWS Polly

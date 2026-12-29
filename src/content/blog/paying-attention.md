@@ -2,6 +2,7 @@
 author: Danielle Heberling
 pubDatetime: 2022-03-13T22:12:03.284Z
 title: Are You Paying Attention?
+slug: paying-attention
 description: Are You Paying Attention?
 tags: ["opinion"]
 ---
