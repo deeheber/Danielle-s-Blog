@@ -2,6 +2,7 @@
 author: Danielle Heberling
 pubDatetime: 2018-08-06T22:12:03.284Z
 title: How Being a Musician Has Made Me a Better Software Engineer
+slug: musician
 description: How Being a Musician Has Made Me a Better Software Engineer
 tags: ["career", "opinion"]
 ---

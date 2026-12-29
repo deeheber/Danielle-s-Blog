@@ -1,6 +1,7 @@
 ---
 author: Danielle Heberling
 title: The Lambda I've wanted since 2017
+slug: the-lambda-ive-wanted-since-2017
 pubDatetime: 2026-11-01T08:00:00Z
 draft: false
 description: Trying Lambda Web Functions with a small TypeScript and Express app.

@@ -2,6 +2,7 @@
 author: Danielle Heberling
 pubDatetime: 2019-11-06T22:12:03.284Z
 title: AWS Amplify Review
+slug: aws-amplify-review
 description: AWS Amplify Review
 tags: ["aws", "opinion"]
 ---

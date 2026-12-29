@@ -2,6 +2,7 @@
 author: Danielle Heberling
 pubDatetime: 2026-03-31T15:12:03.284Z
 title: I Built a Bookmarklet for Hillsboro Hops Fans
+slug: hillsboro-hops-calendar
 description: A browser bookmarklet that exports Hillsboro Hops games to your calendar
 tags: ["javascript", "community", "tutorial"]
 ---
