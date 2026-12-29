@@ -6,7 +6,6 @@ import sanitizeHtml from "sanitize-html"
 import { SITE } from "@config"
 import getSortedBlog from "@utils/getSortedBlogPosts"
 
-// Feed readers don't reliably resolve relative URLs
 function absolutize(attr: "href" | "src", base: URL): sanitizeHtml.Transformer {
   return (tagName, attribs) => ({
     tagName,
