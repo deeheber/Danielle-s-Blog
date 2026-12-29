@@ -1,7 +1,7 @@
 ---
 title: "Getting Claude Code onto shared compute"
 order: 1
-summary: "Developers shouldn’t have to wait for me to troubleshoot failed deploys. I built cfn-investigator with Claude Code, CodeBuild, and AWS MCP to help them investigate CloudFormation failures."
+summary: "Developers shouldn't have to wait for me to troubleshoot failed deploys. I built cfn-investigator with Claude Code, CodeBuild, and AWS MCP to help them investigate CloudFormation failures."
 ---
 
 <a href="https://github.com/deeheber/headless-claude-on-aws" target="_blank" rel="noopener noreferrer">Repository</a> · [Write-up](/blog/headless-claude-on-aws/)
@@ -21,7 +21,7 @@ I chose CodeBuild because the job fit: clone source, run a script, and post the 
 
 There are compromises. AWS-managed `ReadOnlyAccess` is broader than this tool needs, and the tools are installed fresh on every run. The two-role split limits AWS calls through MCP; it doesn't sandbox Claude, which can still access the build role's credentials.
 
-The useful result was giving someone enough context to take the next step. In the original implementation, the investigator identified a missing environment variable on a Fargate task definition. The developer added it and redeployed without needing to message me. The prompt also allows an “unsure” answer with ranked hypotheses. I'd rather get a useful shortlist than a confident wrong guess.
+The useful result was giving someone enough context to take the next step. In the original implementation, the investigator identified a missing environment variable on a Fargate task definition. The developer added it and redeployed without needing to message me. The prompt also allows an "unsure" answer with ranked hypotheses. I'd rather get a useful shortlist than a confident wrong guess.
 
 <h3>What I'd do next</h3>
 

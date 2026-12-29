@@ -62,16 +62,9 @@ test("footer email address is only built on click", async ({ page }) => {
   await expect(email).toHaveAttribute("href", `mailto:${address}`)
 })
 
-test("about page", async ({ page }) => {
-  await page.goto("/about/")
-  await expect(page).toHaveTitle(/About/)
-
-  await expect(page.locator("main h1")).toHaveText("About")
-  await expect(page.locator("body")).toContainText("Danielle")
-})
-
 test("about page links to the AI page", async ({ page }) => {
   await page.goto("/about/")
+  await expect(page.locator("main h1")).toHaveText("About")
   const activeLink = page.locator("nav a.active")
   await expect(activeLink).toHaveAttribute("href", "/about/")
   await page.locator('main a[href="/ai/"]').click()
@@ -182,7 +175,7 @@ test("mobile menu opens and navigates", async ({ page }) => {
   ).toBeVisible()
 })
 
-test("blog post renders content", async ({ page }) => {
+test("blog post renders content and tags", async ({ page }) => {
   await page.goto("/blog/")
 
   const firstLink = page.locator("#main-content ul li a").first()
@@ -194,6 +187,9 @@ test("blog post renders content", async ({ page }) => {
   const article = page.locator("article#article")
   await expect(article).toBeVisible()
   await expect(page.locator("h1.post-title")).toBeVisible()
+  await expect(
+    page.locator('#main-content a[href^="/tags/"]').first(),
+  ).toBeVisible()
   await expect(page.locator("nav a.active")).toHaveAttribute("href", "/blog/")
 })
 
@@ -326,33 +322,15 @@ test("404 page", async ({ page }) => {
   await expect(page.getByText("Page Not Found")).toBeVisible()
 })
 
-test("tags index page lists tags", async ({ page }) => {
+test("tags index links to a page of posts", async ({ page }) => {
   await page.goto("/tags/")
   await expect(page).toHaveTitle(/Tags/)
-  await expect(
-    page.locator('#main-content a[href*="/tags/"]').first(),
-  ).toBeVisible()
-})
-
-test("tag detail page lists posts", async ({ page }) => {
-  await page.goto("/tags/")
 
   const firstTag = page.locator('#main-content a[href*="/tags/"]').first()
   await firstTag.click()
 
   await expect(page).toHaveURL(/\/tags\/[^/]+\/?$/)
   await expect(page.locator("#main-content ul li").first()).toBeVisible()
-})
-
-test("blog post shows tags", async ({ page }) => {
-  await page.goto("/blog/")
-
-  const firstLink = page.locator("#main-content ul li a").first()
-  const href = await firstLink.getAttribute("href")
-  expect(href).toBeTruthy()
-
-  await page.goto(href!)
-  await expect(page.locator('a[href^="/tags/"]').first()).toBeVisible()
 })
 
 test("navigation links", async ({ page }) => {

@@ -261,7 +261,6 @@ const { activeNav } = Astro.props
 
 <script>
   function toggleNav() {
-    // Toggle menu
     const menuBtn = document.querySelector(".hamburger-menu")
     const menuIcon = document.querySelector(".menu-icon")
     const menuItems = document.querySelector("#menu-items")
@@ -280,6 +279,5 @@ const { activeNav } = Astro.props
 
   toggleNav()
 
-  // Runs on view transitions navigation
   document.addEventListener("astro:after-swap", toggleNav)
 </script>

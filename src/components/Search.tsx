@@ -50,7 +50,6 @@ export default function SearchBar({ searchList }: Props) {
 
   useEffect(() => {
     if (inputVal === null) return
-    // Update search string in URL
     if (inputVal.length > 0) {
       const searchParams = new URLSearchParams(window.location.search)
       searchParams.set("q", inputVal)

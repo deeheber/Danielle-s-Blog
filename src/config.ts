@@ -8,11 +8,11 @@ export const SITE: Site = {
   ogImage: "og.png",
   lightAndDarkMode: true,
   postPerPage: 10,
-  scheduledPostMargin: 15 * 60 * 1000, // 15 minutes
+  scheduledPostMargin: 15 * 60 * 1000,
 }
 
 export const LOCALE = {
-  lang: "en", // html lang code. Set this empty and default will be "en"
+  lang: "en",
   langTag: ["en-EN"], // BCP 47 Language Tags. Set this empty [] to use the environment default
 } as const
 

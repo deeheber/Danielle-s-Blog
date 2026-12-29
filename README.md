@@ -15,10 +15,17 @@ Open http://localhost:4321/.
 
 ## Editing content
 
-- Blog posts: `src/content/blog/`. Frontmatter is defined in `src/content.config.ts`.
-- Talks: `src/data/speakingData.json`.
-- Site metadata, social links, and locale: `src/config.ts`.
-- Image requirements and the macOS compression script: [AGENTS.md](AGENTS.md#images).
+| What                                | Where                                   |
+| ----------------------------------- | --------------------------------------- |
+| Blog posts                          | `src/content/blog/`                     |
+| Projects                            | `src/content/projects/`                 |
+| About and AI pages                  | `src/pages/about.md`, `src/pages/ai.md` |
+| Talks                               | `src/data/speakingData.json`            |
+| Site metadata, social links, locale | `src/config.ts`                         |
+
+Frontmatter fields are defined in `src/content.config.ts`. Before renaming a post, read [post URLs](AGENTS.md#post-urls).
+
+Images go in `public/assets/` ([limits](AGENTS.md#images)). Run `npm run compress-images` after adding one (macOS only).
 
 ## Checks
 
@@ -28,21 +35,51 @@ npm run lint:check
 npm run build
 ```
 
-The build includes type checking and writes to `dist/`. Use `npm run preview` to serve it locally. `npm run format` and `npm run lint` modify files.
+`build` also type checks, and writes to `dist/`. Run `npm run preview` to serve it. To fix problems, `npm run format` and `npm run lint` edit files in place.
 
-For E2E tests, install Chromium after installing or updating Playwright, then run:
+### E2E tests
+
+Install Chromium once, and again after updating Playwright:
 
 ```bash
 npx playwright install chromium
+```
+
+Then run the tests. This builds the site and starts a preview server:
+
+```bash
 npm run test:e2e
 ```
 
-The E2E command builds the site and starts a preview server. Stop any existing server on port 4321 first; local tests otherwise reuse it. Use `npm run test:e2e:ui` for the interactive runner.
+Stop anything already on port 4321 first, or the tests will use it. For the interactive runner, use `npm run test:e2e:ui`.
 
-Pull requests run formatting, lint, build, and local E2E checks. To test a branch's Cloudflare Pages preview, wait for its deploy, then run the **E2E Cloudflare Preview** workflow on that branch in GitHub Actions.
+## Deployment
 
-The preview workflow gets through Cloudflare Access with a service token that expires after one year. To renew it, create a new token in Cloudflare Zero Trust, update the Access policy and the `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET` repository secrets, then delete the old one.
+Cloudflare Pages does the deploying:
 
-## Deployment and dependencies
+- `main` goes to production.
+- Other branches get a preview deploy, behind Cloudflare Access.
 
-Cloudflare Pages deploys `main` automatically. See [AGENTS.md](AGENTS.md#dependencies) for repairing a lockfile that installs locally but fails on Linux.
+Pull requests to `main` run format, lint, build and local E2E checks.
+
+### Test a preview
+
+1. Push your branch and wait for the **Cloudflare Pages** check to pass.
+2. Run the **E2E Cloudflare Preview** workflow on that branch, from GitHub Actions or with:
+
+```bash
+gh workflow run e2e-cloudflare-preview.yml --ref <branch>
+```
+
+### Renew the Access token
+
+The preview workflow uses a Cloudflare Access service token that expires after one year.
+
+1. Create a new token in Cloudflare Zero Trust.
+2. Add it to the Access policy.
+3. Update the `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET` repository secrets.
+4. Delete the old token.
+
+## Dependencies
+
+If `npm ci` works locally but fails on Linux, see [AGENTS.md](AGENTS.md#dependencies).
