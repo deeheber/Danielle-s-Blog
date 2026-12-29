@@ -11,7 +11,7 @@ export interface Props {
 }
 
 export async function getStaticPaths() {
-  const blog = await getCollection("blog", ({ data }) => !data.draft)
+  const blog = getSortedBlog(await getCollection("blog"))
 
   const postResult = blog.map((post) => ({
     params: { slug: post.id },
