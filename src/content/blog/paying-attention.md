@@ -31,7 +31,7 @@ It's super easy to start scrolling and just lose track of time. I really like th
 
 ### Go on walks
 
-Getting outside is great, but it's also good to do this without a phone. Just let your mind wander as you walk around and it'll help you to unwind as well as come up with some <a href="https://www.therighttoshower.com/ethical-living/what-are-shower-thoughts-and-why-we-have-them" target="_blank" rel="noopener noreferrer">shower thought</a> ideas.
+Getting outside is great, but it's also good to do this without a phone. Just let your mind wander as you walk around and it'll help you to unwind as well as come up with some shower thought ideas.
 
 ### Meditation
 

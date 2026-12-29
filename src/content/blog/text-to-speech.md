@@ -35,7 +35,7 @@ So for example, my GetFile function allowed DynamoDB CRUD, but I just wanted it 
 
 Another thing to note is if you want to give a function access to an entire bucket make sure you tack on `/*` to the end of the resource’s arn. It’s relatively simple to tack that onto the end of the resource’s arn via <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/intrinsic-function-reference-join.html" target="_blank" rel="noopener noreferrer">CloudFormation’s join</a>. <a href="https://github.com/deeheber/text-to-speech-converter/blob/blog-post/template.yaml#L104" target="_blank" rel="noopener noreferrer">Here’s</a> an example of what that looks like.
 
-Finally security wise, since Stackery doesn’t have a built in Polly resource (because Polly is not supported by CloudFormation), I also had to make sure I added permissions from my Lambda function to Polly like <a href="https://github.com/deeheber/text-to-speech-converter/blob/master/template.yaml#L119" target="_blank" rel="noopener noreferrer">this</a>.
+Finally security wise, since Stackery doesn’t have a built in Polly resource (because Polly is not supported by CloudFormation), I also had to make sure I added permissions from my Lambda function to Polly like <a href="https://github.com/deeheber/text-to-speech-converter/blob/e0f5d91e2a36a2bbda3fe6b22453c9c748dc4baf/template.yaml#L119" target="_blank" rel="noopener noreferrer">this</a>.
 
 ## Future Improvements
 

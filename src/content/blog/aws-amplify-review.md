@@ -17,7 +17,7 @@ Recently, I’ve been playing around with <a href="https://aws.amazon.com/amplif
 
 If you talked to me three years ago, I would’ve labeled myself as a software engineer who specializes in frontend. I embraced this label until I was introduced to the world of serverless. All of a sudden, I realized that I could write infrastructure as code to use managed services to create more powerful systems. Systems that would auto scale to accommodate various workloads while not having to reinvent the wheel. No longer did I need to be incredibly bored writing Dockerfiles and orchestrating clusters of containers.
 
-Disclaimer that serverless is much much more than auto scaling and utilizing managed services, but this blog post isn’t on that topic. I highly recommend <a href="https://read.acloud.guru/serverless-is-a-state-of-mind-717ef2088b42" target="_blank" rel="noopener noreferrer">this blog post</a> if you want to get into that topic. Also disclaimer about Docker/containers etc. I have a strong belief that you should use the right tool for the job and sometimes that tool happens to be containers. Just from my personal experience, I haven’t gotten that much joy out of writing Dockerfiles etc.
+Disclaimer that serverless is much much more than auto scaling and utilizing managed services, but this blog post isn’t on that topic. I highly recommend <a href="https://ben11kehoe.medium.com/serverless-is-a-state-of-mind-717ef2088b42" target="_blank" rel="noopener noreferrer">this blog post</a> if you want to get into that topic. Also disclaimer about Docker/containers etc. I have a strong belief that you should use the right tool for the job and sometimes that tool happens to be containers. Just from my personal experience, I haven’t gotten that much joy out of writing Dockerfiles etc.
 
 This world of serverless also brought along a heavy focus on  using and learning about various AWS services. It’s been a fun ride, but I do still find myself enjoying jumping into the frontend of an application every now and then, so the aws-amplify NPM  package was a great utility library to use when connecting my frontend to various AWS services. With all of the new features of AWS Amplify Console, I decided to take a deeper look to see what this ecosystem is like.
 
@@ -60,7 +60,7 @@ type Todo @model @auth(rules: [{allow: owner}]) {
 
 You can also make this more complicated if you want. There are also the options to only allow specific groups, only allow certain types of operations (i.e. read, update etc), and add field level auth rules too. Probably more that I didn't end up using.
 
-I also added a login screen by using the aws-amplify `withAuthenticator` higher order component. I chose not to customize it, but it is flexible to allow for customization (<a href="https://aws-amplify.github.io/docs/js/authentication#customize-withauthenticator" target="_blank" rel="noopener noreferrer">https<span>://</span>aws-amplify.github.io/docs/js/authentication#customize-withauthenticator</a>). Overall it took me minutes to setup what once took me hours (and sometimes days) to do.
+I also added a login screen by using the aws-amplify `withAuthenticator` higher order component. I used the default login screen, but you can <a href="https://ui.docs.amplify.aws/react/connected-components/authenticator/customization" target="_blank" rel="noopener noreferrer">customize it</a>. Overall it took me minutes to setup what once took me hours (and sometimes days) to do.
 
 ## Frontend Deploy
 
@@ -72,4 +72,4 @@ Amplify is a great choice if you want to get started with GraphQL/Appsync. It’
 
 A downside that I noticed was there didn’t seem to be a way to eject from the framework. This could be problematic if down the line I decided I wanted to use <a href="https://aws.amazon.com/serverless/sam/" target="_blank" rel="noopener noreferrer">AWS SAM</a> or the <a href="https://serverless.com/" target="_blank" rel="noopener noreferrer">Serverless framework</a> instead. Also as someone who likes to understand how things work in the event of error messages...it seemed like AWS  Amplify performed a lot of “magic” under the hood and I could not discern how the framework was doing things. It would be amazing if the framework did all the stuff it does and then gives an option to output a CloudFormation template or something that could be used to port to another framework.
 
-Anyway give it a shot and let me know what you think. You won’t regret it. If you want to see my completed todo app, check it out here: <a href="https://github.com/deeheber/amplify-todo" target="_blank" rel="noopener noreferrer">https<span>:</span>//github.com/deeheber/amplify-todo</a>.
+Anyway give it a shot and let me know what you think. You won’t regret it.

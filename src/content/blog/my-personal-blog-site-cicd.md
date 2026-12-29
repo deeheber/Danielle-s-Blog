@@ -9,7 +9,7 @@ tags: ["devops", "tutorial"]
 
 ![Tools](/assets/tools.jpg)
 
-> Photo by <a href="https://unsplash.com/@dancristianpaduret?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener noreferrer">Dan Cristian Pădureț</a> on <a href="https://unsplash.com/photos/XC7lc8biINg?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener noreferrer">Unsplash</a>
+> Photo by Dan Cristian Pădureț on Unsplash
 
 ## Goals
 
