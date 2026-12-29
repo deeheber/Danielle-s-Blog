@@ -17,6 +17,10 @@ const latestYear = Math.max(...years.map(({ year }) => Number(year)))
         >
           {talk.title}
         </a>
+        {"note" in talk && talk.note && <span
+          class="text-skin-muted text-sm italic"
+          >({talk.note})</span
+        >}
       </li>)}
     </ul>
   </details>)}
