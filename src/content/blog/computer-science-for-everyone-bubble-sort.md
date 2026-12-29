@@ -27,7 +27,7 @@ We have a list of items and want to put them in order. For example purposes and 
 
 `8, 6, 7, 5, 3, 0 ,9`
 
-Here's the high level steps on how to sort this via the bubble sort method:
+Here are the high level steps on how to sort this via the bubble sort method:
 
 - Start going through the list
 - Compare two items at a time

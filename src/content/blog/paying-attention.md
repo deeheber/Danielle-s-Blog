@@ -23,7 +23,7 @@ As far as I'm concerned, I'd love to see surveillance capitalism end because it 
 
 ## Coping Mechanisms I've been Using
 
-In the meantime, I still need to live in this world the way it is. Here's some techniques I've used to help get some of my ability to focus on things that matter back. Perhaps they'll also help you?
+In the meantime, I still need to live in this world the way it is. Here are some techniques I've used to help get some of my ability to focus on things that matter back. Perhaps they'll also help you?
 
 ### Take a break from computer screens
 

@@ -11,7 +11,7 @@ tags: ["tutorial", "opinion"]
 
 Every year since 2015, <a href="https://adventofcode.com/" target="_blank" rel="noopener noreferrer">Advent of Code</a> happens. Each day from December 1st through December 25th, there's a new 2 part puzzle to solve.
 
-On a typical year, I get to about day 4 then life gets in the way. When I finally remember there's more puzzles to do, it's almost time for the next year of puzzles. This year was pretty different in many ways, and I found myself with lots of free time. I acknowledge that not everyone might find this type of thing fun and that's ok, but this type of activity was perfect for me in my quarantine boredom. Here's my top 5 takeaways from doing the 2020 edition of Advent of Code.
+On a typical year, I get to about day 4 then life gets in the way. When I finally remember there's more puzzles to do, it's almost time for the next year of puzzles. This year was pretty different in many ways, and I found myself with lots of free time. I acknowledge that not everyone might find this type of thing fun and that's ok, but this type of activity was perfect for me in my quarantine boredom. Here are my top 5 takeaways from doing the 2020 edition of Advent of Code.
 
 ## 1. Think through how you would solve the puzzle in real life before writing code.
 

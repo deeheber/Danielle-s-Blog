@@ -71,7 +71,7 @@ The basic flow for GraphQL is:
 schema => resolver => data source
 ```
 
-The schema is your API contract. It says here's my query and mutation definitions in this API and here's what I expect to receive back from this specific query or mutation. Each field in that schema definition can be connected to a resolver that connects to the datasource.
+The schema is your API contract. It says here are my query and mutation definitions in this API and here's what I expect to receive back from this specific query or mutation. Each field in that schema definition can be connected to a resolver that connects to the datasource.
 
 For example our Query to get a note by id looks like this
 

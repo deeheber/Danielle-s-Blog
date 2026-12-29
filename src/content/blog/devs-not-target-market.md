@@ -45,7 +45,7 @@ If you want to be hired and maintain a job in this industry as a software engine
 
 ## Some Ideas
 
-Here's some themes I've seen lately with people in positions of power at various companies. Note that my bias leans toward small/medium size businesses since that is where the majority of my social network is employed. Your experience may be different.
+Here are some themes I've seen lately with people in positions of power at various companies. Note that my bias leans toward small/medium size businesses since that is where the majority of my social network is employed. Your experience may be different.
 
 1. They want to do more with less
 
