@@ -3,10 +3,8 @@
 ## Deployment
 Deploys to Cloudflare Pages automatically from the main branch.
 
-## Testing
-Run `npm run lint:check`, `npm run format:check`, and `npm run build` (includes type checking).
-
-E2E tests use Playwright (`npm run test:e2e`). Tests live in `e2e/`. Use `npm run test:e2e:ui` for the interactive UI runner.
+## Post URLs
+`slug` frontmatter sets a post's URL, even though it isn't in the content schema. Without it, the filename does. Don't remove or change a slug, or rename a post without one, since that breaks the published URL.
 
 ## Dependencies
 Installing dependencies on macOS can drop Linux-only optional packages from `package-lock.json`. If Linux `npm ci` fails with `Missing: ... from lock file`, regenerate the lockfile in Linux:
@@ -24,5 +22,4 @@ CI uses `npm ci` and does not repair the lockfile.
 
 ## Images
 - Store in `public/assets/` with kebab-case names
-- Compress to under 200KB; max width 1200px
-- Run `npm run compress-images` after adding new images (macOS only, uses `sips`). It resizes images and compresses JPEGs; check file sizes separately.
+- Keep under 200KB and at most 1200px wide
