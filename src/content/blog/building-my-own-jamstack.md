@@ -7,9 +7,9 @@ description: Building My Own Jamstack
 tags: ["aws", "devops", "tutorial"]
 ---
 
-The trend of the frontend and backend coming closer together is continuing and even has a name now...the <a href="https://jamstack.org/" target="_blank" rel="noopener noreferrer">Jam stack</a>.
+The trend of the frontend and backend coming closer together is continuing and even has a name now...the <a href="https://jamstack.org/" target="_blank" rel="noopener noreferrer">Jamstack</a>.
 
-[Last year](https://danielleheberling.xyz/blog/automated-react-frontend-deploys/), I discussed my excitment about the backend and frontend slowly merging closer together and did a walk through on how to deploy a JavaScript based frontend to an S3 bucket with website hosting enabled.
+[Last year](https://danielleheberling.xyz/blog/automated-react-frontend-deploys/), I discussed my excitement about the backend and frontend slowly merging closer together and did a walk through on how to deploy a JavaScript based frontend to an S3 bucket with website hosting enabled.
 
 Building and deploying websites still continues to be a very common use case with folks using AWS, but I personally wanted a more "push button" solution that would also allow me to connect my Stackery backend resources easily. So I've decided to iterate on what we built the last time to make it better.
 
@@ -21,7 +21,7 @@ Then I got tired of manually building and uploading those files to S3 for websit
 
 ![Finished stack](/assets/finishedStack.png)
 
-That is all fine and still works, but keeping up with latest Serverless trends I recognize that writing code in a Lambda function can cause potential unwanted technical debt. What if there was some service that I could just input specific things like:
+That is all fine and still works, but keeping up with the latest Serverless trends I recognize that writing code in a Lambda function can cause potential unwanted technical debt. What if there was some service that I could just input specific things like:
 
 - source code location
 - build command
@@ -50,7 +50,7 @@ After you connect the API to the `References` facet under the `Website`, you'll 
 
 ![API URL setting](/assets/api-url.png)
 
-I personally decided to write a minimal shell script that writes the `API_URL` environment varaible to a file that my frontend code later references. Here's a snippet.
+I personally decided to write a minimal shell script that writes the `API_URL` environment variable to a file that my frontend code later references. Here's a snippet.
 
 ```shell
 #!/bin/sh
@@ -74,7 +74,7 @@ I added an npm script to my `package.json` that executes this script, titled it 
 
 ## Speeding up the Delivery with a CDN (Optional)
 
-If you want to speed up the delevery of your website, I'd suggest adding a CDN in front of your S3 bucket using Amazon CloudFront. Connect your S3 Bucket to the CDN Origin like this.
+If you want to speed up the delivery of your website, I'd suggest adding a CDN in front of your S3 bucket using Amazon CloudFront. Connect your S3 Bucket to the CDN Origin like this.
 
 ![cdn](/assets/cdn.png)
 
@@ -170,7 +170,7 @@ Website:
 
 ## Orchestrating the CodeBuild Job
 
-Now that the CodeBuild job is setup, we know how we're going to build the site and publish it to an S3 Bucket. The remaining question is how can we trigger the CodeBuild job to start when the CloudFormation stack is deployed?
+Now that the CodeBuild job is set up, we know how we're going to build the site and publish it to an S3 Bucket. The remaining question is how can we trigger the CodeBuild job to start when the CloudFormation stack is deployed?
 
 My answer to that question was to use a <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-custom-resources.html" target="_blank" rel="noopener noreferrer">Custom Resource</a>. The template for it looks like this
 
@@ -187,7 +187,7 @@ WebsiteBuildTrigger:
 
 Note the `Type` starts with `Custom::`...this is how CloudFormation knows it's a custom resource.
 
-Any time one of the `Properties` changes (in this case the `SourceVersion`), CloudFormation will trigger Lambda function I specify under `ServiceToken`. In this case, it's a Stackery controlled Lambda function in a different CloudFormation stack that has two main jobs:
+Any time one of the `Properties` changes (in this case the `SourceVersion`), CloudFormation will trigger the Lambda function I specify under `ServiceToken`. In this case, it's a Stackery controlled Lambda function in a different CloudFormation stack that has two main jobs:
 
 1. Trigger the start of the CodeBuild job
 2. Report back to CloudFormation when the CodeBuild job succeeds or fails, so CloudFormation knows how to continue deploying the stack
@@ -211,7 +211,7 @@ WebsiteEvents:
           - SUCCEEDED
           - FAILED
           - FAULT
-          - STOPPPED
+          - STOPPED
           - TIMED_OUT
         project-name:
           - !Ref Website
@@ -220,7 +220,7 @@ WebsiteEvents:
         Id: StackeryAgentCommander
 ```
 
-When the CodeBuild Project for our Website has a build status of SUCCEEDED, FAILED, FAULT, STOPPED, or TIMED_OUT, the configured CloudWatch Event reports this information back to my custom resource function. My custom resource function then sends the appropriate information to CloudFormation. Once CloudFormation gets a pass/fail response, it knows how to conintue with deploying the stack.
+When the CodeBuild Project for our Website has a build status of SUCCEEDED, FAILED, FAULT, STOPPED, or TIMED_OUT, the configured CloudWatch Event reports this information back to my custom resource function. My custom resource function then sends the appropriate information to CloudFormation. Once CloudFormation gets a pass/fail response, it knows how to continue with deploying the stack.
 
 ## Closing
 

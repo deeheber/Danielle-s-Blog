@@ -11,13 +11,13 @@ tags: ["aws", "ai", "tutorial"]
 
 Artificial intelligence (henceforth referred to as AI for the rest of this post) is becoming more and more prominent in our lives whether we realize it or not. This fact both excites and terrifies me as an individual. It is exciting because AI has the major potential to make all of our lives easier. It is terrifying because as a minority on multiple levels, I fear that my unique view and challenges in the world might not be reflected in those learning models if folks who look and act like me are not actively involved in the creation of those models. Furthermore, I’m also afraid for folks who don’t have as much privilege as I do.
 
-So like the serverless developer that I am, I decided to scratch the surface by playing around a bit with the AWS service <a href="https://aws.amazon.com/rekognition/" target="_blank" rel="noopener noreferrer">Rekognition</a>. I wanted to see what I could do with it and also to test it’s accuracy.
+So like the serverless developer that I am, I decided to scratch the surface by playing around a bit with the AWS service <a href="https://aws.amazon.com/rekognition/" target="_blank" rel="noopener noreferrer">Rekognition</a>. I wanted to see what I could do with it and also to test its accuracy.
 
 ## Detect Labels
 
 I began my journey with the detect labels API. To me this was super interesting, because all that I had to do was feed the API an image and the managed AWS service would do all of the heavy lifting and return a list of labels along with the level of confidence in that label. For example it might return something that would suggest “I’m 90% confident there is a dog” in this image.
 
-Stackery and the AWS SDK made this possible for me to build. I set up an S3 Images bucket where uploading an image would trigger my ImageProcessor Lambda function. Then within the ImageProcessor Lambda function, I used the AWS SDK to make calls to Rekognition. For simplicity sake, I decided to just send the results to my Cloudwatch logs. Here’s what that architecture looked like.
+Stackery and the AWS SDK made this possible for me to build. I set up an S3 Images bucket where uploading an image would trigger my ImageProcessor Lambda function. Then within the ImageProcessor Lambda function, I used the AWS SDK to make calls to Rekognition. For simplicity's sake, I decided to just send the results to my CloudWatch logs. Here’s what that architecture looked like.
 
 ![Detect Labels Stack](/assets/detectLabels.png)
 
@@ -27,7 +27,7 @@ If you'd like to see my code for this stack, you can check it out <a href="https
 
 Overall, the images that I uploaded were surprisingly accurate in the results returned, so I decided to go a step further. How about I create an application that when I upload an image of a person, it does a comparison through a collection of images of myself to see if there are any face matches? When I spoke about this idea with a coworker, he suggested I use this as a way to unlock a diary. Hardware on the diary takes a picture of me and then if there is a face match, the diary unlocks. Unsure if I’ll do that exact thing with this, but it was a pretty funny idea.
 
-First, I needed to setup a collection that contained pictures of myself. These pictures are the ones that I will be comparing to, so it’s important to get a nice mix of pictures that are reflective of how I would look on an average day. So I opened up my terminal, installed the <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html" target="_blank" rel="noopener noreferrer">aws cli</a>, and ran:
+First, I needed to set up a collection that contained pictures of myself. These pictures are the ones that I will be comparing to, so it’s important to get a nice mix of pictures that are reflective of how I would look on an average day. So I opened up my terminal, installed the <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html" target="_blank" rel="noopener noreferrer">aws cli</a>, and ran:
 
 `aws rekognition create-collection --collection-id Danielle`
 

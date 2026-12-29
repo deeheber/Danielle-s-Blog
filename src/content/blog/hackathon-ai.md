@@ -22,7 +22,7 @@ Johannes had the idea that we agreed to implement. We ended up building an AWS c
 
 This post focuses on how we utilized the Hugging Face transformers agent to add functionality to our speaker directory.
 
-Here's links to blog by my teammates on other topics related to the project
+Here are links to blog posts by my teammates on other topics related to the project
 
 - <a href="https://dev.to/aws-builders/presenting-aws-speakers-directory-an-ai-hackathon-project-19je" target="_blank" rel="noopener noreferrer">Overview</a>
 - <a href="https://dev.to/aws-builders/amplify-sdk-for-flutter-developer-experience-and-challenges-in-a-hackathon-2e15" target="_blank" rel="noopener noreferrer">How we used Amplify/Flutter</a>
@@ -41,7 +41,7 @@ The AI functionality that we added to enhance the speaker directory was
 
 ### Architecture
 
-Features #1 and #2 were set this up in a similar way. We have a DynamoDB (DDB) event source that triggers both Functions via a DDB stream whenever a new talk is added via an AppSync GraphQL (GQL) mutation. The two Functions then do the work of generating images and dynamically adding tags to the talk.
+Features #1 and #2 were set up in a similar way. We have a DynamoDB (DDB) event source that triggers both Functions via a DDB stream whenever a new talk is added via an AppSync GraphQL (GQL) mutation. The two Functions then do the work of generating images and dynamically adding tags to the talk.
 
 The final step of the tag generation Function (feature #2) is to insert the generated tags into our DDB table. We then have another DDB stream that triggers when a tag is inserted that then triggers a Function that does some aggregation for us to support feature #3.
 
@@ -61,7 +61,7 @@ Matt also learned that sometimes maintainers are not great at updating the depen
 
 This Function responds to the DDB insert event when a new talk is added, calls the Hugging Face agent to generate an image based off of the description of the talk, and puts the generated image into an S3 bucket.
 
-The new part for us was working with the Hugging Face agent. We first needed to login using credentials stored in Secrets Manager and generate the image using stable diffusion/gradio tools.
+The new part for us was working with the Hugging Face agent. We first needed to log in using credentials stored in Secrets Manager and generate the image using stable diffusion/gradio tools.
 
 ```python
 from gradio_tools import StableDiffusionPromptGeneratorTool
@@ -140,7 +140,7 @@ def handler(event, context):
 
 ### Function Code - Generate Tags
 
-This function utilized a similar pattern in terms of connecting to Hugging Face; however, we utilized a different tools for this - the Bart model.
+This function utilized a similar pattern in terms of connecting to Hugging Face; however, we utilized a different tool for this - the Bart model.
 
 ```python
 import boto3
@@ -250,7 +250,7 @@ def save_tags(image, tags):
 
 ### Function Code - Aggregate Tags
 
-This is triggered whenever a new tag is inserted into our table. As you'll see in the recommend talks Function, these aggregations support that feature. Because we don't need to utilize the Hugging Face transformers in this Function, we decided to do this one in Typescript rather than Python.
+This is triggered whenever a new tag is inserted into our table. As you'll see in the recommend talks Function, these aggregations support that feature. Because we don't need to utilize the Hugging Face transformers in this Function, we decided to do this one in TypeScript rather than Python.
 
 ```typescript
 import { UpdateCommand } from "@aws-sdk/lib-dynamodb"
@@ -300,7 +300,7 @@ export const handler = async (event: DynamoDBStreamEvent): Promise<void> => {
 
 ### Function Code - Recommend Talks
 
-This Function is set up as a GQL resolver that is called from our Flutter frontend. We decided to set this one up as a Lambda resolver rather than a JS pipeline resolver because this feature is making multiple queries to our table. This Function also does not utilize the Hugging Face transformers, so we decided to write it using Typescript rather than Python.
+This Function is set up as a GQL resolver that is called from our Flutter frontend. We decided to set this one up as a Lambda resolver rather than a JS pipeline resolver because this feature is making multiple queries to our table. This Function also does not utilize the Hugging Face transformers, so we decided to write it using TypeScript rather than Python.
 
 ```typescript
 import { QueryCommand } from "@aws-sdk/lib-dynamodb"
@@ -385,6 +385,6 @@ I would've liked to go beyond the Hugging Face transformers and see if some of t
 
 Overall this was a fun collaboration. It feels good to contribute to building something that the community will use and to learn from my peers within the community while doing so.
 
-On a personal level, life got in the way and I did not have as much time as I would've liked to have to dedicate to this project. I thank my team mates for their hard work via ideas and implementation. Major props to Matt for doing a lot of the AI implementation. 🙌🏻
+On a personal level, life got in the way and I did not have as much time as I would've liked to have to dedicate to this project. I thank my teammates for their hard work via ideas and implementation. Major props to Matt for doing a lot of the AI implementation. 🙌🏻
 
-If you would like to participate with us building out the <a href="https://speakers.awscommunitybuilders.org/#/" target="_blank" rel="noopener noreferrer">AWS Speaker Directory</a> to help AWS User Group leaders find speakers, please reach out of any of us.
+If you would like to participate with us building out the <a href="https://speakers.awscommunitybuilders.org/#/" target="_blank" rel="noopener noreferrer">AWS Speaker Directory</a> to help AWS User Group leaders find speakers, please reach out to any of us.

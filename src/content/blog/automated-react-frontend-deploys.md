@@ -23,7 +23,7 @@ I decided to keep it simple/minimal in style as this is for personal use...so he
 
 I started by adding an s3 bucket titled “FrontEnd” and enabled website hosting. In between my FrontEnd s3 bucket and my API gateway resource, I added the PopulateFrontend Lambda function to bridge the two resources together.
 
-We’ll go more into detail on this later, but this Lambda function’s purpose is to build deploy the frontend part of the application everytime there is a deploy of the stack.
+We’ll go more into detail on this later, but this Lambda function’s purpose is to build and deploy the frontend part of the application every time there is a deploy of the stack.
 
 Also since we’re now going to be using a browser to make requests to the backend API, <a href="https://github.com/deeheber/text-to-speech-converter/blob/blog-post-2/template.yaml#L37" target="_blank" rel="noopener noreferrer">I enabled cors on my API gateway endpoints</a> and <a href="https://github.com/deeheber/text-to-speech-converter/blob/blog-post-2/src/ConvertToAudio/index.js#L65" target="_blank" rel="noopener noreferrer">ensured my backend Lambdas allowed cors in their headers on each return</a>.
 
@@ -57,7 +57,7 @@ So on every deploy this function is triggered via the request sent to the functi
 2. Grabs the API url from the function’s environment variable
 3. Writes the API url to a config file (this is needed for the frontend to be able to talk to the backend)
 4. Runs `npm install` and `npm build`
-5. Npm build puts all of the built files in a folder called `/build`, so we then send all of those built files to our FrontEnd s3 bucket. Since the s3 bucket is enabled to static website hosting, it should “just work.”
+5. Npm build puts all of the built files in a folder called `/build`, so we then send all of those built files to our FrontEnd s3 bucket. Since the s3 bucket is enabled for static website hosting, it should “just work.”
 
 Here's the final code for that function if you'd like to take a look: <a href="https://github.com/deeheber/text-to-speech-converter/blob/blog-post-2/src/PopulateFrontend/index.js" target="_blank" rel="noopener noreferrer">https<span>:</span>//github.com/deeheber/text-to-speech-converter/blob/blog-post-2/src/PopulateFrontend/index.js</a>
 
@@ -77,6 +77,6 @@ export default {
 
 ## Closing
 
-Hopefully this post gave you a nice example of how to implement an automated build/deploy of your frontend code with every stack deploy. You can see all of the code I referenced this this post here: <a href="https://github.com/deeheber/text-to-speech-converter/tree/blog-post-2" target="_blank" rel="noopener noreferrer">https<span>:</span>//github.com/deeheber/text-to-speech-converter/tree/blog-post-2</a>.
+Hopefully this post gave you a nice example of how to implement an automated build/deploy of your frontend code with every stack deploy. You can see all of the code I referenced in this post here: <a href="https://github.com/deeheber/text-to-speech-converter/tree/blog-post-2" target="_blank" rel="noopener noreferrer">https<span>:</span>//github.com/deeheber/text-to-speech-converter/tree/blog-post-2</a>.
 
 If you want something more customized or complex, I’d recommend checking out AWS’s <a href="https://aws.amazon.com/codebuild/" target="_blank" rel="noopener noreferrer">code-build</a> and/or <a href="https://aws.amazon.com/codepipeline/" target="_blank" rel="noopener noreferrer">code-pipeline</a> services. If time permits, perhaps I’ll do another blog post or blog on those services.

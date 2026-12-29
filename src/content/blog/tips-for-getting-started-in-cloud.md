@@ -21,7 +21,7 @@ After years of sharing my knowledge in the wider AWS community, I was recognized
 
 ## My goal in writing this
 
-I often surround myself with people in the code school community who have expertise in "Full Stack JavaScript" (it's mostly Frontend focused from my observation). Because of this, I am often asked the questions like "how can I get started in Cloud" or "how can I learn AWS." It is my hope that this post can serve as a reference for folks who ask me those questions.
+I often surround myself with people in the code school community who have expertise in "Full Stack JavaScript" (it's mostly Frontend focused from my observation). Because of this, I am often asked questions like "how can I get started in Cloud" or "how can I learn AWS." It is my hope that this post can serve as a reference for folks who ask me those questions.
 
 ## My biases
 
@@ -31,7 +31,9 @@ Cloud-wise I have mostly worked in AWS, so my opinions and advice will likely be
 
 I also started my career as a "Full Stack JavaScript" developer and thus was originally very Frontend focused. At the time, I mostly cared about what the customers experience and the implementation details (while important) were less interesting to me. To that end, I was drawn to using managed services that AWS offers (sometimes called "Serverless") rather than rolling my own by using solutions such as Kubernetes or writing lots of Dockerfiles (sometimes referred to as "Cloud Native").
 
-## Should I get cerfitications or do hands-on projects?
+<a id="should-i-get-cerfitications-or-do-hands-on-projects"></a>
+
+## Should I get certifications or do hands-on projects?
 
 This is often the first question I am asked and many folks (some with monetary incentives) have shared their advice on the internet. Here is my biased opinion.
 
@@ -79,7 +81,7 @@ Here's a list of resources that I recommend. As new material comes out, I will d
 - <a href="https://cloudresumechallenge.dev/" target="_blank" rel="noopener noreferrer">The Cloud Resume Challenge</a>
 - <a href="https://tutorialsdojo.com/" target="_blank" rel="noopener noreferrer">Tutorials Dojo</a>
 - <a href="https://awsnewbies.com/" target="_blank" rel="noopener noreferrer">AWS Newbies</a>
-- <a href="https://www.exampro.co/" target="_blank" rel="noopener noreferrer">Exam Pro</a>
+- <a href="https://www.exampro.co/" target="_blank" rel="noopener noreferrer">ExamPro</a>
 
 ### Paid resources
 
@@ -88,7 +90,7 @@ Here's a list of resources that I recommend. As new material comes out, I will d
 
 ## Closing
 
-I hope you found my biased opinion on this topic helpful! Cloud and AWS are big things to learn, so be patient with yourself and join some communities where you can ask for help. I has taken me years to learn what I know and I still don't know everything.
+I hope you found my biased opinion on this topic helpful! Cloud and AWS are big things to learn, so be patient with yourself and join some communities where you can ask for help. It has taken me years to learn what I know and I still don't know everything.
 
 Do you have any getting started in the Cloud resources you'd like to share? Please do!
 

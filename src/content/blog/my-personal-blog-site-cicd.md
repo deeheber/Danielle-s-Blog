@@ -13,20 +13,20 @@ tags: ["devops", "tutorial"]
 
 ## Goals
 
-In 2018, I set out to create [this blog](https://www.danielleheberling.xyz/). <a href="https://medium.com/" target="_blank" rel="noopener noreferrer">Medium</a> and other blogging platforms existed; however, I wanted to have more control and ownership of my content. To me, it's fine to syndicate blog blog to other places for more reach, but I wanted my own space on the internet.
+In 2018, I set out to create [this blog](https://www.danielleheberling.xyz/). <a href="https://medium.com/" target="_blank" rel="noopener noreferrer">Medium</a> and other blogging platforms existed; however, I wanted to have more control and ownership of my content. To me, it's fine to syndicate blog posts to other places for more reach, but I wanted my own space on the internet.
 
 I also had the other following goals in mind:
 
-1. Low maintence
+1. Low maintenance
 2. Low cost (or free)
 3. Use technology that I wanted to learn
-4. Write blog blog in a transferrable format, such as markdown
+4. Write blog posts in a transferrable format, such as markdown
 
 ## Tech Choices
 
-In 2018, the hype of <a href="https://jamstack.org/" target="_blank" rel="noopener noreferrer">JAMstack</a> and <a href="https://www.gatsbyjs.com/" target="_blank" rel="noopener noreferrer">Gatsby</a> was in the air. Upon taking a closer look at Gatsby, I learned that it utilized <a href="https://graphql.org/" target="_blank" rel="noopener noreferrer">GraphQL</a> (tech I didn't know at the time and wanted to learn), <a href="https://react.dev/" target="_blank" rel="noopener noreferrer">React</a>, and blog blog were written in markdown. After choosing Gatsby, I did some searching for the easiest way to deploy it and landed on <a href="https://www.netlify.com/" target="_blank" rel="noopener noreferrer">Netlify</a>.
+In 2018, the hype of <a href="https://jamstack.org/" target="_blank" rel="noopener noreferrer">JAMstack</a> and <a href="https://www.gatsbyjs.com/" target="_blank" rel="noopener noreferrer">Gatsby</a> was in the air. Upon taking a closer look at Gatsby, I learned that it utilized <a href="https://graphql.org/" target="_blank" rel="noopener noreferrer">GraphQL</a> (tech I didn't know at the time and wanted to learn), <a href="https://react.dev/" target="_blank" rel="noopener noreferrer">React</a>, and blog posts were written in markdown. After choosing Gatsby, I did some searching for the easiest way to deploy it and landed on <a href="https://www.netlify.com/" target="_blank" rel="noopener noreferrer">Netlify</a>.
 
-To this day, my blog is still Gatsby hosted on Netlify and you <a href="https://github.com/deeheber/danielle-heberling-dot-xyz" target="_blank" rel="noopener noreferrer">can view the code source on GitHub</a>.
+To this day, my blog is still Gatsby hosted on Netlify and you <a href="https://github.com/deeheber/danielle-heberling-dot-xyz" target="_blank" rel="noopener noreferrer">can view the source code on GitHub</a>.
 
 ## Implementation
 
@@ -38,9 +38,9 @@ For my site, I decided to keep it simple and stuck with the defaults. Whenever I
 
 ### Linking the deploy to updating my README
 
-Later in my journey, I wanted to learn about <a href="https://github.com/features/actions" target="_blank" rel="noopener noreferrer">GitHub actions</a> and built an action that pulls the three most recent blog blog down from my blog's RSS feed (included with Gatsby) and writes them to the markdown file in my <a href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile/managing-your-profile-readme" target="_blank" rel="noopener noreferrer">profile README repo</a>. You can read about the process of creating it in [my past blog post](https://www.danielleheberling.xyz/blog/github-actions/).
+Later in my journey, I wanted to learn about <a href="https://github.com/features/actions" target="_blank" rel="noopener noreferrer">GitHub actions</a> and built an action that pulls the three most recent blog posts down from my blog's RSS feed (included with Gatsby) and writes them to the markdown file in my <a href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile/managing-your-profile-readme" target="_blank" rel="noopener noreferrer">profile README repo</a>. You can read about the process of creating it in [my past blog post](https://www.danielleheberling.xyz/blog/github-actions/).
 
-A feature that I wanted was a connection between deploying my blog to prod and having the GitHub action scrape my RSS feed to update my README file. In the past, I had it running as a recurring Cron job, but I wanted something that would have a guarantee of the latest three blog blog being up to date. I had looked into using Netlify's <a href="https://docs.netlify.com/site-deploys/notifications/#outgoing-webhooks" target="_blank" rel="noopener noreferrer">outgoing webhook feature</a>, but found it to be challenging to customize the POST request to match what was needed to trigger a GitHub action.
+A feature that I wanted was a connection between deploying my blog to prod and having the GitHub action scrape my RSS feed to update my README file. In the past, I had it running as a recurring Cron job, but I wanted something that would have a guarantee of the latest three blog posts being up to date. I had looked into using Netlify's <a href="https://docs.netlify.com/site-deploys/notifications/#outgoing-webhooks" target="_blank" rel="noopener noreferrer">outgoing webhook feature</a>, but found it to be challenging to customize the POST request to match what was needed to trigger a GitHub action.
 
 I realized that I always wait for the Netlify deploy to prod to complete, manually check the site, and delete the branch...so I decided to utilize the branch deletion action to trigger the scrape of the RSS feed to update my README repo. I then discovered that the GitHub action <a href="https://docs.github.com/en/actions/using-workflows/triggering-a-workflow#triggering-a-workflow-from-a-workflow" target="_blank" rel="noopener noreferrer">repository_dispatch</a> would be helpful in triggering the scrape of my RSS feed on branch delete.
 
@@ -63,12 +63,12 @@ jobs:
           curl -H "Accept: application/vnd.github.everest-preview+json" \
           -H "Authorization: token ${{ secrets.DISPATCH_TOKEN }}" \
           --request POST \
-          --data '{"event_type": "scrape", "client_payload": {"ref": "${{ github.ref }}"}' https://api.github.com/repos/deeheber/deeheber/dispatches
+          --data '{"event_type": "scrape", "client_payload": {"ref": "${{ github.ref }}"}}' https://api.github.com/repos/deeheber/deeheber/dispatches
 ```
 
 I noticed there were some pre-made actions that can do this for me, but I decided that since this is a simple `POST` request that I can do this via `curl` without the extra dependency of a 3rd party maintained GitHub action.
 
-Then on the receiving repo (`deeheber`), I added an action to listen for that `scrape` `event_type` to trigger scraping my RSS feed and writing the three most recent blog blog/links to the `README` file. The `on` section is the only part that I had to change for this to work:
+Then on the receiving repo (`deeheber`), I added an action to listen for that `scrape` `event_type` to trigger scraping my RSS feed and writing the three most recent blog posts/links to the `README` file. The `on` section is the only part that I had to change for this to work:
 
 ```yaml
 name: Build README
@@ -109,7 +109,7 @@ On both actions, I decided to keep the <a href="https://docs.github.com/en/actio
 
 There are many different ways that I could've accomplished this, but this is what I ended up implementing. It is not perfect, but more than good enough for a personal blog site in my opinion.
 
-Since I'm already using Netlify for hosting, I figured it was easiest to utilize their built in CI/CD services. I could've spent time rolling this myself using various AWS services or other things, but I wanted something that I didn't need to spend that much time on with the initial setup and/or maintence.
+Since I'm already using Netlify for hosting, I figured it was easiest to utilize their built in CI/CD services. I could've spent time rolling this myself using various AWS services or other things, but I wanted something that I didn't need to spend that much time on with the initial setup and/or maintenance.
 
 Thank you to Netlify, Gatsby, and GitHub for having a very permissive free tier that enables me to keep my blog up and running. I only need to pay for my custom domain name (danielleheberling.xyz) in order to keep things running.
 

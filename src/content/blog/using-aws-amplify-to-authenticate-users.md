@@ -22,24 +22,24 @@ First you’ll need to setup a config file to reference your already created AWS
 
 ```javascript
 export default {
-   cognito: {
-    REGION: ‘YOUR_COGNITO_REGION’,
-    USER_POOL_ID: ‘YOUR_USER_POOL_ID’,
-    APP_CLIENT_ID: ‘YOUR_APP_CLIENT_ID’,
-    IDENTITY_POOL_ID: ‘YOUR_IDENTITY_POOL_ID’
-  }
-};
+  cognito: {
+    REGION: "YOUR_COGNITO_REGION",
+    USER_POOL_ID: "YOUR_USER_POOL_ID",
+    APP_CLIENT_ID: "YOUR_APP_CLIENT_ID",
+    IDENTITY_POOL_ID: "YOUR_IDENTITY_POOL_ID",
+  },
+}
 ```
 
 Then in your `src/index.js` file where you setup your react app, you’ll need to configure aws Amplify. It’ll look similar to this:
 
 ```javascript
-import React from ‘react’;
-import ReactDOM from ‘react-dom’;
-import Amplify from ‘aws-amplify’;
+import React from "react"
+import ReactDOM from "react-dom"
+import Amplify from "aws-amplify"
 
-import config from ‘./config’;
-import App from ‘./App’;
+import config from "./config"
+import App from "./App"
 
 Amplify.configure({
   Auth: {
@@ -47,16 +47,16 @@ Amplify.configure({
     region: config.cognito.REGION,
     userPoolId: config.cognito.USER_POOL_ID,
     identityPoolId: config.cognito.IDENTITY_POOL_ID,
-    userPoolWebClientId: config.cognito.APP_CLIENT_ID
-  }
-});
+    userPoolWebClientId: config.cognito.APP_CLIENT_ID,
+  },
+})
 
 ReactDOM.render(
   <Router>
     <App />
   </Router>,
-  document.getElementById(‘root’)
-);
+  document.getElementById("root"),
+)
 ```
 
 The `mandatorySignIn` property is optional, but is a good idea if you are using other AWS resources via Amplify and want to enforce user authentication before accessing those resources.
@@ -77,38 +77,38 @@ The signup flow will look like this:
 
 First in your signup form component, you’ll need to import Auth from the Amplify library like this:
 
-`import { Auth } from ‘aws-amplify’;`
+`import { Auth } from 'aws-amplify';`
 
 As you create your form, I’d suggest using local component state to store the form data. It’ll look like your typical form with the difference being using the Amplify methods in your handleSubmit function whenever the user submits the form. The handleSubmit function will look like this:
 
 ```javascript
- handleSubmit = async event => {
-    event.preventDefault();
+handleSubmit = async (event) => {
+  event.preventDefault()
 
-    try {
-      const newUser = await Auth.signUp({
-        username: this.state.email,
-        password: this.state.password
-      });
+  try {
+    const newUser = await Auth.signUp({
+      username: this.state.email,
+      password: this.state.password,
+    })
+    this.setState({
+      newUser,
+    })
+  } catch (event) {
+    if (event.code === "UsernameExistsException") {
+      const tryAgain = await Auth.resendSignUp(this.state.email)
       this.setState({
-        newUser
-      });
-    } catch (event) {
-      if (event.code === ‘UsernameExistsException’) {
-        const tryAgain = await Auth.resendSignUp(this.state.email);
-        this.setState({
-          newUser: tryAgain
-        });
-      } else {
-        alert(event.message);
-      }
+        newUser: tryAgain,
+      })
+    } else {
+      alert(event.message)
     }
   }
+}
 ```
 
 On success, Amplify returns a user object after the signUp method is called, so I’ve decided to store this object in my component local state so the component knows which form to render (the signup or the confirmation).
 
-Before we continue let’s go over a quick edge case. So if our user refreshes the page when on the confirmation form and then tries to sign up again with the same email address, they’ll receive an error that the user already exists and will need to signup with a different email address. The catch block demonstrates one way of handling that possibility by resending the signup code to the user if that email is already present in Cognito. This will allow the user to continue using the same email address should they refresh the page or leave the site before entering the confirmation code.
+Before we continue let’s go over a quick edge case. So if our user refreshes the page when on the confirmation form and then tries to sign up again with the same email address, they’ll receive an error that the user already exists and will need to sign up with a different email address. The catch block demonstrates one way of handling that possibility by resending the signup code to the user if that email is already present in Cognito. This will allow the user to continue using the same email address should they refresh the page or leave the site before entering the confirmation code.
 
 ## Implementation Part 2
 
@@ -130,8 +130,8 @@ handleConfirmationSubmit = async (event) => {
 }
 ```
 
-So it is taking in the form data, using Amplify to confirm the user’s email address via the conformation code and signing in the user if successful. You can then verify if a user is signed in via props at the route level if you’d like. In this case, I arbitrarily named it `isAuthenticated` and redirected the user to the root path.
+So it is taking in the form data, using Amplify to confirm the user’s email address via the confirmation code and signing in the user if successful. You can then verify if a user is signed in via props at the route level if you’d like. In this case, I arbitrarily named it `isAuthenticated` and redirected the user to the root path.
 
-The complete docs for using the Auth feature of Amplify can be <a href="https://aws-amplify.github.io/docs/js/authentication" target="_blank" rel="noopener noreferrer">found here</a>. We’ve only scratched the surface in this post, so go forth and explore the all of the different features that Amplify has to offer. I’ve found it has a very nice declarative syntax and is very readable for folks who are new to a codebase. For building further on your React-based serverless applications, I highly recommend Stackery for <a href="https://www.stackery.io/product/" target="_blank" rel="noopener noreferrer">managing all of your serverless infrastructure</a> backed up by seamless, git-based version control.
+The complete docs for using the Auth feature of Amplify can be <a href="https://aws-amplify.github.io/docs/js/authentication" target="_blank" rel="noopener noreferrer">found here</a>. We’ve only scratched the surface in this post, so go forth and explore all of the different features that Amplify has to offer. I’ve found it has a very nice declarative syntax and is very readable for folks who are new to a codebase. For building further on your React-based serverless applications, I highly recommend Stackery for <a href="https://www.stackery.io/product/" target="_blank" rel="noopener noreferrer">managing all of your serverless infrastructure</a> backed up by seamless, git-based version control.
 
 > Note: This post was originally published on <a href="https://www.stackery.io/" target="_blank" rel="noopener noreferrer">https<span>://</span>w<span>ww</span>.stackery.io/</a>

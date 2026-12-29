@@ -19,7 +19,7 @@ While speaking with folks who are new to serverless, I’m often asked “how ca
 
 ## What We’re Building
 
-We’re going to write a lambda layer that contains a helper function. This function takes in a word or phrase and reverses the string. It’s not overly helpful in prod, but a simple example can be useful in seeing how things are setup.
+We’re going to write a lambda layer that contains a helper function. This function takes in a word or phrase and reverses the string. It’s not overly helpful in prod, but a simple example can be useful in seeing how things are set up.
 
 ## Write Lambda Layer Source Code
 
@@ -41,7 +41,7 @@ The package.json will look like this
 }
 ```
 
-The reverse.js file looks like this
+The palindrome.js file looks like this
 
 ```javascript
 module.exports = function (phrase) {
@@ -58,10 +58,10 @@ First we’ll need to zip up the layer in order to upload it to the AWS Lambda c
 You’ll want to `cd` into your `palindrome` folder via the terminal and run:
 
 ```shell
-Zip -r palindrome.zip ./*
+zip -r palindrome.zip ./*
 ```
 
-You should now see a .zip file added in the nodejs directory. This is the file we will upload via the AWS Lambda console.
+You should now see a .zip file added in the palindrome directory. This is the file we will upload via the AWS Lambda console.
 
 ```
 palindrome
@@ -71,7 +71,7 @@ palindrome
 |_ palindrome.zip
 ```
 
-Login to the AWS console and head to Lambda > Layers > click to create a new layer
+Log in to the AWS console and head to Lambda > Layers > click to create a new layer
 
 ![Add Layer](/assets/add-layer.png)
 
@@ -81,7 +81,7 @@ You can then find the layer ARN here...copy/paste this for use later.
 
 If you prefer to use the AWS CLI instead of the console, you can also do that by following <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html#configuration-layers-manage" target="_blank" rel="noopener noreferrer">these directions</a>.
 
-<a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-layerversion.html" target="_blank" rel="noopener noreferrer">Cloudformation</a> also offers the ability to set this up; however, be careful about creating the layer in the same stack that has dependencies on the layer. It’s my personal opinion that keeping dependencies in a separate repo/stack might be a better practice to imitate how npm and other package registries work.
+<a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-layerversion.html" target="_blank" rel="noopener noreferrer">CloudFormation</a> also offers the ability to set this up; however, be careful about creating the layer in the same stack that has dependencies on the layer. It’s my personal opinion that keeping dependencies in a separate repo/stack might be a better practice to imitate how npm and other package registries work.
 
 ## Create a Function that Uses that Layer
 
@@ -91,7 +91,7 @@ Head over to the canvas and double click your function to open up this dialog. Y
 
 ![Stackery settings](/assets/stackerysettings.png)
 
-Note: you need to do this everytime you update the layer version.
+Note: you need to do this every time you update the layer version.
 
 Not overly necessary for this example, but if you have multiple environments that rely on different layers you can <a href="https://docs.stackery.io/docs/using-stackery/environments/#setting-configuration-store-values" target="_blank" rel="noopener noreferrer">setup a parameter</a> to reference this layer that will be dependent on which environment you’re deployed into.
 

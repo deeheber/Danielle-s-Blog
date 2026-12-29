@@ -11,21 +11,21 @@ tags: ["aws", "serverless", "tutorial"]
 
 ## Background
 
-Earlier this year, I did a <a href="https://www.danielleheberling.xyz/blog/lambda-layer-example/">walk through demo</a> on how to use lambda layers with NodeJS. We build a helper function that takes in a string and returns the string backwards.
+Earlier this year, I did a <a href="https://www.danielleheberling.xyz/blog/lambda-layer-example/">walk through demo</a> on how to use lambda layers with NodeJS. We built a helper function that takes in a string and returns the string backwards.
 
-<a href="https://aws.amazon.com/blogs/compute/working-with-aws-lambda-and-lambda-layers-in-aws-sam/" target="_blank" rel="noopener noreferrer">Now that AWS SAM and the SAM CLI has support for building layers</a>, it's now easier to get this setup. The way in my prior post still works, but personally I recommend utilizing this method going forward.
+<a href="https://aws.amazon.com/blogs/compute/working-with-aws-lambda-and-lambda-layers-in-aws-sam/" target="_blank" rel="noopener noreferrer">Now that AWS SAM and the SAM CLI have support for building layers</a>, it's now easier to get this set up. The way in my prior post still works, but personally I recommend utilizing this method going forward.
 
 ## Setup
 
 In this demo, I am going to use <a href="https://www.stackery.io/" target="_blank" rel="noopener noreferrer">Stackery</a>. Be sure to have the following installed in order to guarantee this will work.
 
-- The lastest version of the SAM CLI
-- The lastest version of the Stackery CLI
+- The latest version of the SAM CLI
+- The latest version of the Stackery CLI
 - Docker desktop (just needed for local invoke)
 
 ## Add Lambda Layer Resource
 
-We start by adding a layer resource to the canvas in Stackery and connecting it to the function(s) that we'd like to use the layer. For readability, I renamed my Layer Resource Logicial Id to `PalindromeLayer`.
+We start by adding a layer resource to the canvas in Stackery and connecting it to the function(s) that we'd like to use the layer. For readability, I renamed my Layer Resource Logical ID to `PalindromeLayer`.
 
 ![Layer to function](/assets/palindrome-layer-function.png)
 
@@ -58,7 +58,7 @@ You can still deploy a Layer in another stack and reference it by ARN. Some orga
 
 ## Closing
 
-Personally I like this method better because it eliminate the manual process of zipping and uploading my Lambda Layer and then manually updating the layer version in my SAM template.
+Personally I like this method better because it eliminates the manual process of zipping and uploading my Lambda Layer and then manually updating the layer version in my SAM template.
 
 Check out the full code example in <a href="https://github.com/deeheber/lambda-layer-example/tree/layer-resource" target="_blank" rel="noopener noreferrer">this repo</a>.
 

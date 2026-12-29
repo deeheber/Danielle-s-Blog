@@ -39,18 +39,19 @@ Working in customer service, customers will ask questions related to every part 
 I want to give one example of how our customer support can improve the product. One of Stackery’s super powers is bundling and managing the configuration and environment variables so that all the settings you need to run in “staging” or “production” are in one place. We on the team knew that this feature helped users take the same set of functions and resources and deploy them in different environments.
 Our users, however, were more confused by these tools than empowered. We used that feedback to build something great.
 
-Every week the “Support Hero” would hear from users confused by what these “environment” settings even did. We took their responses and spent some time redesigning the interface, and along with other feedback we designed a new “deploy” interface that clearly showed the environments you’d created, and let you choose to deploy your app to seperate environments in sequence.
+Every week the “Support Hero” would hear from users confused by what these “environment” settings even did. We took their responses and spent some time redesigning the interface, and along with other feedback we designed a new “deploy” interface that clearly showed the environments you’d created, and let you choose to deploy your app to separate environments in sequence.
 
-![Deploy Meenu](/assets/deploy-menu.png)
+![Deploy Menu](/assets/deploy-menu.png)
 
 > our updated interface made the tool we’d already built a lot easier for our users to understand and use
 
-This feedback, and the improvements, wouldn’t have happened if we didn’t have engineers doing support. The users weren’t asking for more environment support, it wasn’t a feature they were really aware of, so they weren’t going to tell Sales they wanted something they hadn’t heard of. And if all we’d looked at was user behavior, we probably would have assumed “people just don’t want to manage the same app in separate environments.” It was only by dealing with users directly, realizing that a tool we already had could help users if the User Interface (UI) was better.
+This feedback, and the improvements, wouldn’t have happened if we didn’t have engineers doing support. The users weren’t asking for more environment support, it wasn’t a feature they were really aware of, so they weren’t going to tell Sales they wanted something they hadn’t heard of. And if all we’d looked at was user behavior, we probably would have assumed “people just don’t want to manage the same app in separate environments.” It was only by dealing with users directly that we realized a tool we already had could help users if the User Interface (UI) was better.
 
-With this process in place, and the product improvements driven by support hero experiences, we’ve seen our weekly active Stackery users triple. I beleive that a number of factors have influenced this including our the launch of <a href="https://www.stackery.io/blog/how-to-serverless-locally/" target="_blank" rel="noopener noreferrer">Stackery local invoke</a> but it also seems clear to me that the use of Stackery is growing because we are able to help trial users and inquiring minds more efficiently.
+With this process in place, and the product improvements driven by support hero experiences, we’ve seen our weekly active Stackery users triple. I believe that a number of factors have influenced this including the launch of <a href="https://www.stackery.io/blog/how-to-serverless-locally/" target="_blank" rel="noopener noreferrer">Stackery local invoke</a> but it also seems clear to me that the use of Stackery is growing because we are able to help trial users and inquiring minds more efficiently.
 
-Acheive great things
-This type of process may not be appropriate for all organizations, but I thought I’d share a little bit about how our “Support Hero” philosophy has strengthened the Stackery product. I also believe that this has strengthened the Stackery software engineers on an individual level. I see my coworkers inspired to reflect on how our company is engaging with customers. It to makes the Stackery product and service better.
+## Achieve great things
+
+This type of process may not be appropriate for all organizations, but I thought I’d share a little bit about how our “Support Hero” philosophy has strengthened the Stackery product. I also believe that this has strengthened the Stackery software engineers on an individual level. I see my coworkers inspired to reflect on how our company is engaging with customers. It also makes the Stackery product and service better.
 
 Want to benefit from a direct line of communication with Stackery’s serverless engineers? There are a variety of ways you can ask us questions, but one of the most fun is to join our team’s weekly livestream on Wednesdays at 10 AM PDT. Sometimes there are topics and guest hosts and sometimes we leave it as an open demo. Either way, it’s a great chance to get to know Team Stackery and ask us anything!
 

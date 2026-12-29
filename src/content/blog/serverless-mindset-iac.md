@@ -42,6 +42,6 @@ Anecdotally, I've noticed that some experienced builders are ignoring updates to
 
 To me, being able to more quickly collaborate, share, and deploy cloud resources is a huge win for everyone, regardless of experience level or job title. The primary focus can then be providing business value rather than figuring out how to write IaC for a specific cloud resource.
 
-We have so much more to offer than expertise in the tools that we use. Embrace the Serverless mindset and demand a brigher future. 😎
+We have so much more to offer than expertise in the tools that we use. Embrace the Serverless mindset and demand a brighter future. 😎
 
 ![Optimistic future](/assets/future.png)

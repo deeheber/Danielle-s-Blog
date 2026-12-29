@@ -15,7 +15,7 @@ tags: ["devops", "opinion"]
 
 Tale as old as time: the friction between building out new features and the foundations necessary to deliver those features. By foundations, I'm referring to things such as but not limited to: security, testing, Continuous Integration/Continuous Delivery, observability, and Infrastructure as Code.
 
-Recently I attended <a href="https://reinforce.awsevents.com/" target="_blank" rel="noopener noreferrer">AWS re:Inforce</a>, an AWS security focused conference. Speaking with fellow attendees it was very common for people ask some variant of "how can I get people in my organization to care about security?"
+Recently I attended <a href="https://reinforce.awsevents.com/" target="_blank" rel="noopener noreferrer">AWS re:Inforce</a>, an AWS security focused conference. Speaking with fellow attendees it was very common for people to ask some variant of "how can I get people in my organization to care about security?"
 
 Disclaimer that I do not consider myself a security person™️, but I do champion security initiatives often. Security is everyone's responsibility. Sometimes in the real world people get excited about new features and forget about less visible things such as security.
 
@@ -25,7 +25,7 @@ Here are some of my thoughts in the form of unsolicited advice on how I attempt 
 
 If you work in an organization that gives you the freedom to allocate your time to projects beyond what is officially committed to in the sprint, just do it. Then once it's finished, you can share with your team what you did, how it works, and why it's important.
 
-It is often faster to just do it rather than spend the same amount of time asking for permission. Especially at smaller early stage startups, delivering results speak louder than words.
+It is often faster to just do it rather than spend the same amount of time asking for permission. Especially at smaller early stage startups, delivering results speaks louder than words.
 
 ## 2. View Yourself as an Enabler
 

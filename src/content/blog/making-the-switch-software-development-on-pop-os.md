@@ -20,7 +20,7 @@ _Disclaimer:_ this post details my experiences using Pop!\_OS for software devel
 
 ## Why Switch Away from macOS?
 
-Apple does a wonderful job of controlling the entire ecosystem for its devices. This is can be good since things "just work." But, if you want to go beyond that and want more flexibility it might not be the best choice.
+Apple does a wonderful job of controlling the entire ecosystem for its devices. This can be good since things "just work." But, if you want to go beyond that and want more flexibility it might not be the best choice.
 
 I was finding myself wanting to be able to upgrade my computer's RAM quite a few times. Many Apple devices solder it to the logic board. You then have the option of 1. Buying a new logic board (almost the cost of a new computer) or 2. Buying a new computer. I didn't like these choices and decided to check out alternatives.
 
@@ -36,7 +36,7 @@ I settled on <a href="https://pop.system76.com/" target="_blank" rel="noopener n
 
 - it's based on Ubuntu, a very common distro that has a lot of documentation and an active community
 - it had a very similar UI to macOS - what I'm already familiar with
-- I could use `apt-get` to install or I could use the Pop!\_Shop that comes with this distro (like the Mac App store)
+- I could use `apt-get` to install or I could use the Pop!\_Shop that comes with this distro (like the Mac App Store)
 
 ## My Setup
 

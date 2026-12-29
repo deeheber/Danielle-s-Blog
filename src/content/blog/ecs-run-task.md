@@ -33,7 +33,7 @@ AWS Resources Needed:
 
 Once those resources are deployed, the container can be triggered to run on demand with `ECS run-task`. Once the code is done running and the container exits, then the running ECS Task will disappear. The benefit is that you'll no longer be charged money for a running Fargate task.
 
-There's a few ways to run an ECS task on demand:
+There are a few ways to run an ECS task on demand:
 
 - AWS CLI
 - AWS SDK (could invoke from within Lambda etc)

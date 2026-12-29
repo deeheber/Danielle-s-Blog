@@ -17,7 +17,7 @@ In our example application, whenever a user signs up to use our application, we 
 
 1. Count the event in our <a href="https://heap.io/" target="_blank" rel="noopener noreferrer">3rd party analytics service</a>
 2. Put them on an email mailing list in our <a href="https://mailchimp.com/" target="_blank" rel="noopener noreferrer">Mailchimp account</a>
-3. Send a notification to a <a href="https://slack.com/" target="_blank" rel="noopener noreferrer">Slack</a> channel in our corporate slack
+3. Send a notification to a <a href="https://slack.com/" target="_blank" rel="noopener noreferrer">Slack</a> channel in our corporate Slack
 
 ## Implementation
 
@@ -40,7 +40,7 @@ We can accomplish this by utilizing <a href="https://docs.aws.amazon.com/sns/lat
 Like any architecture decision, there are always pros and cons. The important thing is to weigh the two together and use what works for you and your team. Here's some benefits I've noticed and why I enjoy using this approach:
 
 1. The events are decoupled from the initial action. For example, we wouldn't want someone to not be able to sign up just because there was an error counting the signup in our analytics.
-2. These background reactions to events don't need to be instant since we don't need to provide the user feedback...it's just for our backend office uses, so it is fine to process these events seperate from the general application flow.
+2. These background reactions to events don't need to be instant since we don't need to provide the user feedback...it's just for our backend office uses, so it is fine to process these events separate from the general application flow.
 3. Let's say you have a CLI tool and a web application...both of those can send messages to this SNS topic.
 4. If you decide you no longer want to use Mailchimp as your email list provider, you can delete the corresponding queue/function combo and add a new queue/function to process your replacement mailing list service.
 

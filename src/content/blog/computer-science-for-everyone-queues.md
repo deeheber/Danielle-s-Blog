@@ -21,13 +21,13 @@ This is part 2 of a ??? part series. If you're interested check out what we cove
 
 ## What is a queue?
 
-Queues are everywhere in our lives. In Noth America, we more commonly refer to them as "lines". You go to the coffee shop, a lot of time you wait in line. You go out to buy groceries, you wait in line to pay for your groceries. You're driving on the turnpike, you wait in line inside your car to pay the toll.
+Queues are everywhere in our lives. In North America, we more commonly refer to them as "lines". You go to the coffee shop, a lot of times you wait in line. You go out to buy groceries, you wait in line to pay for your groceries. You're driving on the turnpike, you wait in line inside your car to pay the toll.
 
 The idea of the line or queue also exists in the digital world. You click to print something on your computer, that print job enters a queue where it waits in line to be printed. The common theme on this type of data structure is the priority order in which jobs get handled. The first item to enter the queue is the first item to leave the queue. Much like in real life how we frown upon line jumpers that cut in line, queues also do not like this. In more official terms this is known as "FIFO" or "first in first out".
 
 ## Queue operations
 
-- _Enqueue_ - Add an item to the end queue
+- _Enqueue_ - Add an item to the end of the queue
 - _Dequeue_ - Take the item at the front out of the queue
 - _Peek_ - Take a look at the first element in the queue without removing it
 

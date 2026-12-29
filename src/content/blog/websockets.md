@@ -28,7 +28,7 @@ Luckily Stackery offers the Websocket API Gateway <a href="https://docs.stackery
 The default route key selection mechanism is `$request.body.action`, so I decided to stick with that. This means that in the body of your requests, you need to include an “action” key that has a value of one of your routes in order to ensure your request gets sent to the desired route in your API. You can also include any other important key/value pairs that your system is expecting.  For example, I want to send some data to a route named "test", the body of my request would look something like this:
 
 ```json
-{ “action”: test, “data”: “data I am sending” }
+{ "action": "test", "data": "data I am sending" }
 ```
 
 ## Backend walkthrough
@@ -58,14 +58,14 @@ Here's what my backend ended up looking like from an architectural standpoint.
 
 For this particular project my desired client was a website built using reactJS, so here’s how I went about getting that setup.
 
-I first grabbed my Websocket URL from the Stackery dashboard (can also get it from the AWS console) and used the browser <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API" target="_blank" rel="noopener noreferrer">Websocket API to connect</a> via `new WebSocket` on `ComponentDidMount`.
+I first grabbed my Websocket URL from the Stackery dashboard (can also get it from the AWS console) and used the browser <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API" target="_blank" rel="noopener noreferrer">Websocket API to connect</a> via `new WebSocket` on `componentDidMount`.
 
 Once connected, my application listened for specific events `onopen`, `onmessage`, `onclose`, `onerror` in order to determine what type of action to take. These events (as well as others) are outlined in the <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSocket" target="_blank" rel="noopener noreferrer">Websocket API spec</a>.
 
 If I want my frontend client to send a message to the backend, I can use the `send` method off of my connected WebSocket object. Then I’d include a JSON object that looks something like this:
 
 ```json
-{ “action”: “echomessage”, “data”: “data I am sending” }
+{ "action": "echomessage", "data": "data I am sending" }
 ```
 
 ## Closing

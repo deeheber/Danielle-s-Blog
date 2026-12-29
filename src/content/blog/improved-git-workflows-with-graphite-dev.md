@@ -48,7 +48,7 @@ Another benefit is that graphite has a nice web based UI where you can see which
 
 ## Summary
 
-Despite all of the custom cli commands, graphite uses git under the hood. If you want to do something with vanilla git, graphite will pass that command through to git directly. One con to using graphite is that it just appears to work with Github (for now?). Also, at the time of writing this, there's a waitlist to get on the app.
+Despite all of the custom cli commands, graphite uses git under the hood. If you want to do something with vanilla git, graphite will pass that command through to git directly. One con to using graphite is that it just appears to work with GitHub (for now?). Also, at the time of writing this, there's a waitlist to get on the app.
 
 There's many more cli commands and features that I did not cover. Much like git, people have their preferred workflows and there's many more commands/options than one would use in their daily workflow.
 
