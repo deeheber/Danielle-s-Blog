@@ -75,3 +75,22 @@ jobs:
           name: playwright-screenshots
           path: test-results/**/*.png
           retention-days: 7
+
+  report:
+    needs: e2e-cloudflare-preview
+    if: ${{ !cancelled() && github.ref_name != 'main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+
+    steps:
+      # Manual runs don't show in a PR's checks, but commit statuses do
+      - name: Set commit status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.e2e-cloudflare-preview.result }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
+            --raw-field state="$RESULT" \
+            --raw-field context="E2E Cloudflare Preview" \
+            --raw-field target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
