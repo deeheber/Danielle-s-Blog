@@ -22,7 +22,7 @@ Johannes had the idea that we agreed to implement. We ended up building an AWS c
 
 This post focuses on how we utilized the Hugging Face transformers agent to add functionality to our speaker directory.
 
-Here's links to blog posts by my teammates on other topics related to the project
+Here are links to blog posts by my teammates on other topics related to the project
 
 - <a href="https://dev.to/aws-builders/presenting-aws-speakers-directory-an-ai-hackathon-project-19je" target="_blank" rel="noopener noreferrer">Overview</a>
 - <a href="https://dev.to/aws-builders/amplify-sdk-for-flutter-developer-experience-and-challenges-in-a-hackathon-2e15" target="_blank" rel="noopener noreferrer">How we used Amplify/Flutter</a>
