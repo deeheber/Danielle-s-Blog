@@ -31,6 +31,8 @@ Cloud-wise I have mostly worked in AWS, so my opinions and advice will likely be
 
 I also started my career as a "Full Stack JavaScript" developer and thus was originally very Frontend focused. At the time, I mostly cared about what the customers experience and the implementation details (while important) were less interesting to me. To that end, I was drawn to using managed services that AWS offers (sometimes called "Serverless") rather than rolling my own by using solutions such as Kubernetes or writing lots of Dockerfiles (sometimes referred to as "Cloud Native").
 
+<a id="should-i-get-cerfitications-or-do-hands-on-projects"></a>
+
 ## Should I get certifications or do hands-on projects?
 
 This is often the first question I am asked and many folks (some with monetary incentives) have shared their advice on the internet. Here is my biased opinion.

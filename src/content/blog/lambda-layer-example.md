@@ -61,7 +61,7 @@ You’ll want to `cd` into your `palindrome` folder via the terminal and run:
 zip -r palindrome.zip ./*
 ```
 
-You should now see a .zip file added in the nodejs directory. This is the file we will upload via the AWS Lambda console.
+You should now see a .zip file added in the palindrome directory. This is the file we will upload via the AWS Lambda console.
 
 ```
 palindrome

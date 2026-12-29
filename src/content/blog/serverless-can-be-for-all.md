@@ -40,6 +40,8 @@ On an individual level, I loved my job and really enjoyed writing code to solve 
 
 One day, my boss asked me to review a pull request in which he was experimenting with using a serverless architecture to create a chatbot. The idea was to experiment with a smaller tool used internally to see if this type of architecture might work for customer-facing production applications. I immediately had many questions and became hooked on this type of application building.
 
+<a id="changes-in-development-workflow-and-minset-post-serverless"></a>
+
 ## Changes in Development Workflow and Mindset Post-Serverless
 
 Fast forward a few months. At this point, I was no longer focused on provisioning and managing Docker containers. Instead, I was utilizing managed services (in this case AWS) to do this work for me. Now that I had the extra mental bandwidth, I could spend time focusing on writing business logic. A mentor once told me that as a software engineer we’re paid to solve problems not to write code — and since I had begun to digest the concept of serverless, I had a better grasp on what that exactly meant.
