@@ -1,6 +1,5 @@
 #!/bin/bash
 # Compress images in public/assets/ using macOS sips (no extra dependencies).
-# Resizes to max 1200px width and applies JPEG quality 80.
 
 set -euo pipefail
 

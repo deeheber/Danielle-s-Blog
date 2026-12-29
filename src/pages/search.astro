@@ -8,11 +8,9 @@ import Footer from "@components/Footer.astro"
 import SearchBar from "@components/Search"
 import getSortedBlog from "@utils/getSortedBlogPosts"
 
-// Retrieve all published articles
 const blog = await getCollection("blog", ({ data }) => !data.draft)
 const sortedblog = getSortedBlog(blog)
 
-// List of items to search in
 const searchList = sortedblog.map(({ data, id }) => ({
   title: data.title,
   description: data.description,
