@@ -49,7 +49,7 @@ You can also use your entries to prep for those “Tell me about a time when…�
 
 I open sourced my first pass at this as <a href="https://github.com/deeheber/brag-doc" target="_blank" rel="noopener noreferrer">brag-doc</a>. It's the manual version. You run one skill to log your day and another to draft your review. You don't need to connect any of your work accounts.
 
-I wrote this with software engineers in mind, but you don't have to be one to use it. Both skills are Markdown files, so you can edit the questions to fit your role.
+I wrote this with software engineers in mind, but you can adapt it to other roles if you're comfortable with Claude Code or Codex. Both skills are Markdown files, so you can edit the questions to fit your role.
 
 I've added quite a few automations to my own version since then. If there's interest, I'd be happy to put together a generic example of how I set those up.
 
