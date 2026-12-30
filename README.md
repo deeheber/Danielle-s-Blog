@@ -1,6 +1,14 @@
 # Danielle's Blog
 
-[My blog](https://danielleheberling.xyz/), built with Astro and React. PRs welcome, especially if you spot my typos!
+[My blog](https://danielleheberling.xyz/), built with Astro and React.
+
+## Contributing
+
+PRs welcome, especially if you spot my typos! Feel free to open a PR for a broken link, an accessibility fix or a bug. For larger changes, please [open an issue](https://github.com/deeheber/Danielle-s-Blog/issues/new) first so we can talk it through.
+
+See [Editing content](#editing-content) for where to make changes and [Checks](#checks) for how to test them.
+
+Found a security issue? Please [report it privately](SECURITY.md).
 
 ## Local development
 
@@ -85,3 +93,11 @@ The preview workflow uses a Cloudflare Access service token that expires after o
 ## Dependencies
 
 If `npm ci` works locally but fails on Linux, see [AGENTS.md](AGENTS.md#dependencies).
+
+## License and reuse
+
+The site code and my original code examples are available under the [MIT License](LICENSE).
+
+Please [email me using the link in the blog footer](https://danielleheberling.xyz/) for permission before republishing a full post or publishing a translation, even if you credit me.
+
+Unless otherwise noted, I reserve all rights to my original writing, images and diagrams first published on or after December 30, 2026. Existing permissions and third-party licenses still apply.
