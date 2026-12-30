@@ -31,5 +31,3 @@ playwright-report/
 
 .claude/*
 !.claude/skills/
-.claude/skills/*
-!.claude/skills/blog-distribute
