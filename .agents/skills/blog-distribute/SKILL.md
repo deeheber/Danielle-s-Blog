@@ -1,6 +1,6 @@
 ---
 name: blog-distribute
-description: Explicitly start or resume cleanup, production checks and optional distribution for a specific blog article PR after merge, or rehearse the workflow in a dry run.
+description: Run, resume or rehearse post-merge cleanup, production checks and optional distribution for a blog article PR.
 disable-model-invocation: true
 ---
 
@@ -8,9 +8,9 @@ disable-model-invocation: true
 
 Run only on explicit invocation. Respect the requested scope. On resume, check live state before repeating work.
 
-**Dry runs are read-only.** Describe cleanup without fetching or changing Git refs. Avoid autosaves, queue changes and other writes. Report proposed actions and anything unverified.
+**Dry runs are read-only.** Preview actions without fetching, changing refs, triggering autosaves or modifying queues. Report failed and unverified checks separately from assumptions.
 
-Only when explicitly asked to simulate a merge or deployment, continue the rehearsal past the corresponding checkpoint. Verify the actual PR, repository, branches, head SHA and diff. For an unmerged PR, use the PR head for article and site details. Report live results separately from assumptions, including failed checks. Never count simulated steps as completed or approved.
+In a dry run, simulate only the merge or deployment checkpoints explicitly requested. Keep all other checks, including PR identity, branches, head SHA and diff. For an unmerged PR, read article and site details from the PR head. Simulated steps count as neither completed nor approved.
 
 ## Confirm and clean up
 
@@ -30,24 +30,24 @@ If Cloudflare Pages is pending or verification fails, hold distribution until fr
 
 ## Choices and approval
 
-On resume, reuse the latest choices in this conversation for the same PR and scope, including destinations, who schedules each post and timing. Ask only for missing decisions. Choices do not authorize writes. Each group independently allows all, any subset or none.
+Reuse this conversation’s latest choices for the same PR and scope. Ask only for missing decisions. Choose any combination, including none, independently for each group.
 
 - Cross-post to DEV.to or AWS Builder Center?
-- Share on Bluesky, LinkedIn or Threads? Which will the user schedule and which should go through Buffer? Ask for missing dates only for delegated posts.
+- Share on Bluesky, LinkedIn or Threads? Which will the user schedule and which should go through Buffer? Ask for dates only for Buffer posts.
 
-Before any shared write, including autosaves, publication, scheduling and PR edits, show the exact content or diff, action, destination, account, links, media, metadata and applicable times. Get explicit approval for those items. Batch previews are fine. Reconfirm changes. A checklist grants no permission.
+Before any shared write, including autosaves, publication, scheduling and PR edits, show the exact content or diff, action, destination, account, links, media, metadata and applicable times. Get explicit approval for those items. Batch previews are fine. Reconfirm changes. Neither choices nor checklists authorize writes.
 
 Let the user sign in when needed, then complete and verify approved work. Check uncertain outcomes before retrying. Leave unresolved items pending and continue independent tasks. Follow the local voice profile and public writing rules for new copy.
 
 ## Cross-post
 
-Prefer the built-in browser for both DEV.to and AWS Builder Center. Reuse the intended account’s session or ask the user to sign in. If access fails, mark drafts unverified.
+Prefer the built-in browser for DEV.to and AWS Builder Center. Reuse the intended account’s session. Mark inaccessible drafts unverified.
 
 Check each selected account’s published articles and drafts by original URL, title and content. Reuse matches and resolve ambiguity before creating anything. Adapt formatting, links and images for each destination.
 
 **DEV.to** Check `/rss.xml` and the signed-in dashboard. Verify the original canonical before publishing.
 
-- RSS import can take hours to a day. Keep missing imports pending. Recheck drafts and published posts on resume and immediately before any explicitly requested manual fallback.
+- RSS import can take hours to a day. Keep missing imports pending. Recheck drafts and published posts on resume and just before any user-requested manual fallback.
 - If the article is in the feed and confirmed absent from drafts and published posts, offer a one-time recheck unless already answered or scheduled. Confirm date, time, zone, reporting location, session or device requirements and signed-in access. Never set automatic reminders. Check for duplicates and schedule only with explicit approval. Verify the schedule.
 - Give the task standalone, read-only instructions with the title and original URL. Check published copies and signed-in drafts using the built-in browser when available. Report results, canonical status and any unverified access. Never publish, edit, rerun cleanup or reschedule. A missed or unavailable check leaves DEV pending.
 
@@ -59,9 +59,9 @@ Verify each published copy’s public URL, content, links, images and rendered c
 
 Find supplied drafts, including untracked files outside the blog when directed. Match by article and channel. Draft missing copy as needed. Preserve local files unless the user explicitly requests removal of specific drafts. Hand over final copy for self-scheduling.
 
-For delegated posts, use Buffer MCP. If unavailable, leave scheduling pending and provide copy and times. Verify profiles and inspect scheduled, pending and sent posts for duplicate text, URLs and conflicts. Preserve requested dates, times and time zones.
+For delegated posts, use Buffer MCP. If unavailable, leave scheduling pending and provide copy and times. Verify profiles and inspect scheduled, pending and sent posts for duplicate text, URLs and conflicts. Honor requested dates, times and time zones.
 
-When given a date without a time, propose the first available future slot on that date from the channel’s active Buffer schedule. Use the channel’s time zone unless the user specifies another. If no slot is verifiable or timing is ambiguous, past or conflicting, ask before changing dates or times. Show the local date, time, zone and UTC offset for approval.
+If only a date is given, propose that day’s first available future slot on the channel’s active Buffer schedule. Default to the channel’s time zone. Ask if no slot can be verified or the timing is past, ambiguous or conflicting. Show local date, time, zone and UTC offset for approval.
 
 Recheck the queue before writing. Never move other posts. Verify each saved post’s profile, text, link, media, scheduled status and instant. Record IDs or links.
 
