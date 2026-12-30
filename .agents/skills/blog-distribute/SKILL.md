@@ -1,12 +1,16 @@
 ---
 name: blog-distribute
-description: Explicitly start or resume cleanup, production checks and optional distribution for a specific merged blog article PR.
+description: Run, resume or rehearse post-merge cleanup, production checks and optional distribution for a blog article PR.
 disable-model-invocation: true
 ---
 
 # Blog post follow-up
 
-Run only on explicit invocation. Respect the requested scope. On resume, check live state before repeating work. Dry runs are read-only, including Git refs, autosaved drafts and queues. Report proposed actions and anything unverified.
+Run only on explicit invocation. Respect the requested scope. On resume, check live state before repeating work.
+
+**Dry runs are read-only.** Preview actions without fetching, changing refs, triggering autosaves or modifying queues. Report failed and unverified checks separately from assumptions.
+
+In a dry run, simulate only the merge or deployment checkpoints explicitly requested. Keep all other checks, including PR identity, branches, head SHA and diff. For an unmerged PR, read article and site details from the PR head. Simulated steps count as neither completed nor approved.
 
 ## Confirm and clean up
 
@@ -26,22 +30,24 @@ If Cloudflare Pages is pending or verification fails, hold distribution until fr
 
 ## Choices and approval
 
-Ask only for missing decisions. Each group independently allows all, any subset or none.
+Reuse this conversation’s latest choices for the same PR and scope. Ask only for missing decisions. Choose any combination, including none, independently for each group.
 
 - Cross-post to DEV.to or AWS Builder Center?
-- Share on Bluesky, LinkedIn or Threads? Which will the user schedule and which should go through Buffer? Confirm missing dates, times and time zone.
+- Share on Bluesky, LinkedIn or Threads? Which will the user schedule and which should go through Buffer? Ask for dates only for Buffer posts.
 
-Before any shared write, including autosaves, publication, scheduling and PR edits, show the exact content or diff, action, destination, account, links, media, metadata and applicable times. Get explicit approval for those items. Batch previews are fine. Reconfirm changes. A checklist grants no permission.
+Before any shared write, including autosaves, publication, scheduling and PR edits, show the exact content or diff, action, destination, account, links, media, metadata and applicable times. Get explicit approval for those items. Batch previews are fine. Reconfirm changes. Neither choices nor checklists authorize writes.
 
 Let the user sign in when needed, then complete and verify approved work. Check uncertain outcomes before retrying. Leave unresolved items pending and continue independent tasks. Follow the local voice profile and public writing rules for new copy.
 
 ## Cross-post
 
+Prefer the built-in browser for DEV.to and AWS Builder Center. Reuse the intended account’s session. Mark inaccessible drafts unverified.
+
 Check each selected account’s published articles and drafts by original URL, title and content. Reuse matches and resolve ambiguity before creating anything. Adapt formatting, links and images for each destination.
 
-**DEV.to** Check `/rss.xml` and prefer the built-in browser for the dashboard. Reuse the intended account’s session or ask the user to sign in. If inaccessible, mark drafts unverified. Verify the original canonical before publishing.
+**DEV.to** Check `/rss.xml` and the signed-in dashboard. Verify the original canonical before publishing.
 
-- RSS import can take hours to a day. Keep missing imports pending. Recheck both on resume and immediately before any explicitly requested manual fallback.
+- RSS import can take hours to a day. Keep missing imports pending. Recheck drafts and published posts on resume and just before any user-requested manual fallback.
 - If the article is in the feed and confirmed absent from drafts and published posts, offer a one-time recheck unless already answered or scheduled. Confirm date, time, zone, reporting location, session or device requirements and signed-in access. Never set automatic reminders. Check for duplicates and schedule only with explicit approval. Verify the schedule.
 - Give the task standalone, read-only instructions with the title and original URL. Check published copies and signed-in drafts using the built-in browser when available. Report results, canonical status and any unverified access. Never publish, edit, rerun cleanup or reschedule. A missed or unavailable check leaves DEV pending.
 
@@ -53,7 +59,11 @@ Verify each published copy’s public URL, content, links, images and rendered c
 
 Find supplied drafts, including untracked files outside the blog when directed. Match by article and channel. Draft missing copy as needed. Preserve local files unless the user explicitly requests removal of specific drafts. Hand over final copy for self-scheduling.
 
-For delegated posts, use Buffer MCP. If unavailable, leave scheduling pending and provide copy and times. Verify profiles and inspect scheduled, pending and sent posts for duplicate text, URLs and conflicts. Preserve requested timing. Show local dates, times, zone and offset. Resolve past, ambiguous or conflicting slots before approval. Recheck the queue before writing. Never move other posts. Verify each saved post’s profile, text, link, media, scheduled status and instant. Record IDs or links.
+For delegated posts, use Buffer MCP. If unavailable, leave scheduling pending and provide copy and times. Verify profiles and inspect scheduled, pending and sent posts for duplicate text, URLs and conflicts. Honor requested dates, times and time zones.
+
+If only a date is given, propose that day’s first available future slot on the channel’s active Buffer schedule. Default to the channel’s time zone. Ask if no slot can be verified or the timing is past, ambiguous or conflicting. Show local date, time, zone and UTC offset for approval.
+
+Recheck the queue before writing. Never move other posts. Verify each saved post’s profile, text, link, media, scheduled status and instant. Record IDs or links.
 
 ## Close out
 
