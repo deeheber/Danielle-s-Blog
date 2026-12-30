@@ -29,4 +29,7 @@ pnpm-debug.log*
 test-results/
 playwright-report/
 
-.claude/
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/blog-distribute
