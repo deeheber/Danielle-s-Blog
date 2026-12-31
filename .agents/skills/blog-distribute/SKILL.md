@@ -1,72 +1,64 @@
 ---
 name: blog-distribute
-description: Run, resume or rehearse post-merge cleanup, production checks and optional distribution for a blog article PR.
+description: Verify a merged blog article in production and optionally cross-post it or schedule existing social drafts through Buffer.
 disable-model-invocation: true
 ---
 
-# Blog post follow-up
+# Distribute a blog post
 
-Run only on explicit invocation. Respect the requested scope. On resume, check live state before repeating work.
-
-**Dry runs are read-only.** Preview actions without fetching, changing refs, triggering autosaves or modifying queues. Report failed and unverified checks separately from assumptions.
-
-In a dry run, simulate only the merge or deployment checkpoints explicitly requested. Keep all other checks, including PR identity, branches, head SHA and diff. For an unmerged PR, read article and site details from the PR head. Simulated steps count as neither completed nor approved.
-
-## Confirm and clean up
-
-1. Match the PR number and repository to the local remote. Verify merged status, base and head repositories and branches, final head SHA, merge result SHA and article diff. Stop on mismatches or missing proof. Never merge or deploy.
-2. Check the current branch, local refs and working tree. Stop on an unrelated checkout or dirty tree. List staged, unstaged and untracked paths. Never hide changes, stash or reset. If the local feature exists, verify its name, provenance and exact PR head SHA. Stop on ambiguity, a moved tip or commits outside the PR.
-3. Verify the base upstream, fetch and confirm the remote base contains the merge result. Stop on divergence or unexpected local base commits. Switch to the base if needed, pull with `--ff-only` and verify the merge result is present.
-4. Recheck cleanliness and refs. Skip deletion if the feature is absent. Delete only the verified local feature, never a base, remote branch or branch checked out elsewhere. Use `git branch -d` if the base contains the feature tip. For a confirmed squash or rebase without that ancestry, use `git branch -D` only if the tip still matches the PR head and the updated base contains the verified merge result. Stop on unexplained failures. Verify final branch, tip and feature absence.
+Run only when explicitly invoked. Stay within scope. On resume, verify live state before repeating work.
 
 ## Verify production
 
-Find the article in the PR diff under `src/content/blog`. From the current base, resolve `blog/{slug}/` using the frontmatter slug and `SITE.website` in `src/config.ts`.
+Use the supplied PR or infer it from context. Ask if unclear. Confirm it merged in this repo and find the article under `src/content/blog` in the diff.
 
-- GET the public page, follow redirects and verify the final URL, successful HTML response, article body, H1, title (`title | SITE.title`) and rendered canonical. Resolve conflicting `canonicalURL` overrides before distribution.
-- GET the actual `og:image` and any distinct `twitter:image` from the HTML. Verify public success, image content type and decodable, nonempty bytes.
+Read the article's frontmatter slug and `SITE.website` in `src/config.ts` from the PR merge commit. Resolve `blog/{slug}/` against `SITE.website`.
 
-If Cloudflare Pages is pending or verification fails, hold distribution until fresh checks pass. Report evidence and flag scheduled posts at risk. Changing them requires separate approval. Local preparation may continue.
+- GET the public page and follow redirects. Verify the final URL, successful HTML response, article body, H1, title (`title | SITE.title`) and rendered canonical. Resolve conflicting `canonicalURL` overrides.
+- GET the page's `og:image` and any distinct `twitter:image` publicly. Verify each request succeeds with an image content type and decodable, nonempty bytes.
+
+If Cloudflare Pages is pending or verification fails, report why. Hold distribution until fresh checks pass. Local preparation can continue. Flag scheduled posts at risk. Changes require separate approval.
 
 ## Choices and approval
 
-Reuse this conversation’s latest choices for the same PR and scope. Ask only for missing decisions. Choose any combination, including none, independently for each group.
+Reuse this conversation's latest choices for the same PR and scope. Ask only what's missing. Allow any subset, including none, in each group.
 
 - Cross-post to DEV.to or AWS Builder Center?
-- Share on Bluesky, LinkedIn or Threads? Which will the user schedule and which should go through Buffer? Ask for dates only for Buffer posts.
+- Schedule Bluesky, LinkedIn or Threads posts through Buffer?
 
-Before any shared write, including autosaves, publication, scheduling and PR edits, show the exact content or diff, action, destination, account, links, media, metadata and applicable times. Get explicit approval for those items. Batch previews are fine. Reconfirm changes. Neither choices nor checklists authorize writes.
+Before any shared write, including autosaves, publishing, scheduling and PR edits, show the action, destination, account, exact content or diff, links, media, metadata and applicable times. Get explicit approval, individually or in batches. Reconfirm changes. Choices and checklists don't authorize writes.
 
-Let the user sign in when needed, then complete and verify approved work. Check uncertain outcomes before retrying. Leave unresolved items pending and continue independent tasks. Follow the local voice profile and public writing rules for new copy.
+Let the user sign in as needed. Complete and verify approved work. Check uncertain outcomes before retrying. Leave unresolved tasks pending and continue independent work. Follow the local voice profile and public writing rules for new copy.
 
 ## Cross-post
 
-Prefer the built-in browser for DEV.to and AWS Builder Center. Reuse the intended account’s session. Mark inaccessible drafts unverified.
+Prefer the built-in browser and reuse the intended account's session. Mark inaccessible drafts unverified.
 
-Check each selected account’s published articles and drafts by original URL, title and content. Reuse matches and resolve ambiguity before creating anything. Adapt formatting, links and images for each destination.
+Check each selected account for published articles and drafts by original URL, title and content. Reuse matches and resolve ambiguity before creating anything. Adapt formatting, links and images per destination.
 
-**DEV.to** Check `/rss.xml` and the signed-in dashboard. Verify the original canonical before publishing.
+Set and verify the original blog URL as canonical before publishing. If you can't verify it, stop that cross-post and tell the user.
 
-- RSS import can take hours to a day. Keep missing imports pending. Recheck drafts and published posts on resume and just before any user-requested manual fallback.
-- If the article is in the feed and confirmed absent from drafts and published posts, offer a one-time recheck unless already answered or scheduled. Confirm date, time, zone, reporting location, session or device requirements and signed-in access. Never set automatic reminders. Check for duplicates and schedule only with explicit approval. Verify the schedule.
-- Give the task standalone, read-only instructions with the title and original URL. Check published copies and signed-in drafts using the built-in browser when available. Report results, canonical status and any unverified access. Never publish, edit, rerun cleanup or reschedule. A missed or unavailable check leaves DEV pending.
+- **AWS Builder Center** Find the canonical field under **More options** at the bottom of the editor.
+- **DEV.to** Check `/rss.xml` and the signed-in dashboard. Imports can take hours to a day. Leave missing imports pending until the next invocation, then recheck the feed, drafts and published posts. Create a manual copy only on explicit request, checking for duplicates immediately beforehand.
 
-**AWS Builder Center** Inspect the editor for canonical support. Set the original if supported. Otherwise disclose the limitation before approval and propose a visible original link. A link alone does not establish canonical metadata.
-
-Verify each published copy’s public URL, content, links, images and rendered canonical back to the original. Record missing, incorrect or unverifiable canonicals separately. Keep moderation and publication delays pending.
+Keep posts awaiting publication or moderation pending. Once live, verify the public URL, content, links, images and rendered canonical. Report missing, incorrect or unverifiable canonicals and leave those posts pending.
 
 ## Social
 
-Find supplied drafts, including untracked files outside the blog when directed. Match by article and channel. Draft missing copy as needed. Preserve local files unless the user explicitly requests removal of specific drafts. Hand over final copy for self-scheduling.
+Use drafts the user supplies, even if committed or outside the repo. For remaining channels, look for uncommitted drafts for this article. Ask the user for missing or incomplete copy. Write or revise it only on explicit request.
 
-For delegated posts, use Buffer MCP. If unavailable, leave scheduling pending and provide copy and times. Verify profiles and inspect scheduled, pending and sent posts for duplicate text, URLs and conflicts. Honor requested dates, times and time zones.
+Use Buffer MCP exclusively. If unavailable, tell the user and leave scheduling pending. Verify profiles and check scheduled, pending and sent posts for duplicate text, URLs and timing conflicts.
 
-If only a date is given, propose that day’s first available future slot on the channel’s active Buffer schedule. Default to the channel’s time zone. Ask if no slot can be verified or the timing is past, ambiguous or conflicting. Show local date, time, zone and UTC offset for approval.
+Honor supplied dates, times and zones. Ask for missing dates. Without a time, propose the first available future slot that day on the channel's active schedule. Default to the channel's time zone.
 
-Recheck the queue before writing. Never move other posts. Verify each saved post’s profile, text, link, media, scheduled status and instant. Record IDs or links.
+Ask about past, ambiguous, conflicting or unverifiable slots. Show the local date, time, zone and UTC offset for approval.
+
+Recheck the queue before scheduling. Never move other posts. Verify each post's profile, text, link, media, scheduled status and exact time. Record IDs or links.
 
 ## Close out
 
-For PR checklist edits, preview only confirmed checkbox changes against the latest body. Leave partial, skipped and unverified tasks unchecked. After approval, recheck for concurrent edits, apply only the approved diff and verify by reading back.
+Preview only verified completions against the latest PR checklist. After approval, check for concurrent edits, apply only the approved diff and verify the result.
 
-Report **done**, **skipped** and **pending** with evidence, limitations, checklist status and next steps for pending work. Distinguish user-managed tasks from verified completion.
+Offer to delete an untracked draft file only after verifying Buffer scheduled every post in it. Keep files containing other material. Buffer drafts don't count. Show the exact path, get explicit confirmation and keep the file if it changed after review.
+
+Report **done**, **skipped** and **pending** with evidence, limitations, checklist status and next steps for pending work.
