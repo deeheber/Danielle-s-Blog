@@ -12,7 +12,7 @@ Run only when explicitly invoked. Stay within scope. On resume, verify live stat
 
 Use the supplied PR or infer it from context. Ask if unclear. Confirm it merged in this repo and find the article under `src/content/blog` in the diff.
 
-On the current base, resolve `blog/{slug}/` against `SITE.website` in `src/config.ts` using the frontmatter slug.
+Read the article's frontmatter slug and `SITE.website` in `src/config.ts` from the PR merge commit. Resolve `blog/{slug}/` against `SITE.website`.
 
 - GET the public page and follow redirects. Verify the final URL, successful HTML response, article body, H1, title (`title | SITE.title`) and rendered canonical. Resolve conflicting `canonicalURL` overrides.
 - GET the page's `og:image` and any distinct `twitter:image` publicly. Verify each request succeeds with an image content type and decodable, nonempty bytes.
@@ -45,7 +45,7 @@ Keep posts awaiting publication or moderation pending. Once live, verify the pub
 
 ## Social
 
-Find uncommitted drafts for the article and selected channels, including any paths outside the repo mentioned in this conversation. Ask the user for missing or incomplete copy. Write or revise it only on explicit request.
+Use drafts the user supplies, even if committed or outside the repo. For remaining channels, look for uncommitted drafts for this article. Ask the user for missing or incomplete copy. Write or revise it only on explicit request.
 
 Use Buffer MCP exclusively. If unavailable, tell the user and leave scheduling pending. Verify profiles and check scheduled, pending and sent posts for duplicate text, URLs and timing conflicts.
 
@@ -59,6 +59,6 @@ Recheck the queue before scheduling. Never move other posts. Verify each post's 
 
 Preview only verified completions against the latest PR checklist. After approval, check for concurrent edits, apply only the approved diff and verify the result.
 
-Offer to delete a local draft file only after verifying Buffer scheduled every post in it. Keep files containing other material. Buffer drafts don't count. Show the exact path, get explicit confirmation and keep the file if it changed after review.
+Offer to delete an untracked draft file only after verifying Buffer scheduled every post in it. Keep files containing other material. Buffer drafts don't count. Show the exact path, get explicit confirmation and keep the file if it changed after review.
 
 Report **done**, **skipped** and **pending** with evidence, limitations, checklist status and next steps for pending work.
