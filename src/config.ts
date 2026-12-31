@@ -43,8 +43,8 @@ export const SOCIALS: SocialObjects = [
     linkTitle: `${SITE.author} on Bluesky`,
   },
   {
-    name: "Discord",
-    href: "https://www.believeinserverless.com/community",
-    linkTitle: `Believe in Serverless on Discord`,
+    name: "Threads",
+    href: "https://www.threads.com/@deeheber",
+    linkTitle: `${SITE.author} on Threads`,
   },
 ]

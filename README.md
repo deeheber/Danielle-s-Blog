@@ -98,6 +98,8 @@ If `npm ci` works locally but fails on Linux, see [AGENTS.md](AGENTS.md#dependen
 
 The site code and my original code examples are available under the [MIT License](LICENSE).
 
+The footer's RSS icon is adapted from [Font Awesome Free](https://github.com/FortAwesome/Font-Awesome/blob/6.5.2/svgs/solid/rss.svg) (Copyright 2024 Fonticons, Inc.), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 Please [email me using the link in the blog footer](https://danielleheberling.xyz/) for permission before republishing a full post or publishing a translation, even if you credit me.
 
 Unless otherwise noted, I reserve all rights to my original writing, images and diagrams first published on or after December 30, 2026. Existing permissions and third-party licenses still apply.
