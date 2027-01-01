@@ -175,7 +175,9 @@ test("mobile menu opens and navigates", async ({ page }) => {
   ).toBeVisible()
 })
 
-test("blog post renders content and tags", async ({ page }) => {
+test("blog post has content, tags and a working social image", async ({
+  page,
+}) => {
   await page.goto("/blog/")
 
   const firstLink = page.locator("#main-content ul li a").first()
@@ -191,6 +193,14 @@ test("blog post renders content and tags", async ({ page }) => {
     page.locator('#main-content a[href^="/tags/"]').first(),
   ).toBeVisible()
   await expect(page.locator("nav a.active")).toHaveAttribute("href", "/blog/")
+
+  const image = await page
+    .locator('meta[property="og:image"]')
+    .getAttribute("content")
+  expect(image).toBeTruthy()
+  const response = await page.request.get(new URL(image!).pathname)
+  expect(response.status()).toBe(200)
+  expect(response.headers()["content-type"]).toMatch(/^image\//)
 })
 
 test("copy button copies code and announces it to screen readers", async ({
