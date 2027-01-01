@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Distribute a blog post
 
-Run only when explicitly invoked. Stay within scope. On resume, verify live state before repeating work.
+Run only when explicitly invoked. Stay within scope. On resume, use the latest PR checklist to find pending work. Verify live state before retrying. Revisit completed destinations only on request.
 
 ## Verify production
 
@@ -39,7 +39,9 @@ Check each selected account for published articles and drafts by original URL, t
 Set and verify the original blog URL as canonical before publishing. If you can't verify it, stop that cross-post and tell the user.
 
 - **AWS Builder Center** Find the canonical field under **More options** at the bottom of the editor.
-- **DEV.to** Check `/rss.xml` and the signed-in dashboard. Imports can take hours to a day. Leave missing imports pending until the next invocation, then recheck the feed, drafts and published posts. Create a manual copy only on explicit request, checking for duplicates immediately beforehand.
+- **DEV.to** Look for the article in `/rss.xml` and check [Feed Imports](https://dev.to/dashboard/feed_imports) for feed health, last fetch and results. Imports can take hours to a day. If the draft is missing, report the status and wait until the next invocation to recheck the feed, drafts and published posts. Create a manual copy only on explicit request after a fresh duplicate check.
+
+  Compare the rendered draft with the original, including headings, emphasis, links and images. Verify `canonical_url` in the frontmatter and check imported tags. Suggest up to four tags based on the article and its blog tags. Show the preview, differences, suggested tags and canonical URL together for approval.
 
 Keep posts awaiting publication or moderation pending. Once live, verify the public URL, content, links, images and rendered canonical. Report missing, incorrect or unverifiable canonicals and leave those posts pending.
 
@@ -57,8 +59,10 @@ Recheck the queue before scheduling. Never move other posts. Verify each post's 
 
 ## Close out
 
-Preview only verified completions against the latest PR checklist. After approval, check for concurrent edits, apply only the approved diff and verify the result.
+Preview a diff of the latest PR checklist covering only verified completions. Link each new cross-post to its verified public URL. After approval, check for concurrent edits, apply only the approved diff and verify the result.
 
-Offer to delete an untracked draft file only after verifying Buffer scheduled every post in it. Keep files containing other material. Buffer drafts don't count. Show the exact path, get explicit confirmation and keep the file if it changed after review.
+Offer to delete an untracked draft only if it contains nothing else and you've verified Buffer scheduled every post in it. Buffer drafts don't count. Show the exact path. Delete only with explicit approval for that file and only if unchanged since review.
+
+When both are ready, ask once and let the user approve the checklist update, draft deletion or both.
 
 Report **done**, **skipped** and **pending** with evidence, limitations, checklist status and next steps for pending work.
