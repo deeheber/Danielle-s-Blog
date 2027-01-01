@@ -1,7 +1,7 @@
 ---
 title: I hate bragging about myself, so I asked AI to help
 author: Danielle Heberling
-pubDatetime: 2026-12-29T12:00:00-08:00
+pubDatetime: 2027-01-01T07:00:00-08:00
 description: Setting career goals for the new year? Here's how I use a brag doc and AI to keep track of the work I'll want to remember at review time.
 slug: let-ai-help-you-brag
 tags: ["career", "ai"]
